@@ -1,4 +1,4 @@
-# ai900-consumer
+# ai900-proxy-gateway
 
 Backend gateway para facilitar o consumo dos recursos de IA da Microsoft (Azure AI Vision, Azure AI Speech) utilizados na trilha **AI-900** (Microsoft Azure AI Fundamentals).
 
