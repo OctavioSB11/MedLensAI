@@ -1,149 +1,64 @@
-# ai900-proxy-gateway
+# 🩺 MedLens AI — Copiloto de Saúde & Acessibilidade Médica
+### Projeto Integrador Microsoft Azure AI Fundamentals (AI-900)
 
-Backend gateway para facilitar o consumo dos recursos de IA da Microsoft (Azure AI Vision, Azure AI Speech) utilizados na trilha **AI-900** (Microsoft Azure AI Fundamentals).
+Aplicação web full-stack, modularizada e acessível que integra **Visão Computacional Dupla (Azure AI Vision 4.0 + Document Intelligence + Read v3.2)**, **Voz Neural & Transcrição (Azure AI Speech STT + TTS)** e **IA Generativa Multimodal** para traduzir receitas médicas, bulas, exames de sangue e embalagens de medicamentos em linguagem simples, visual e auditiva.
 
-## Como funciona
+---
 
-Cada aluno cria seu próprio recurso no Azure Portal (Vision e/ou Speech) e roda uma instância local deste backend apontando para o seu endpoint e API key. O serviço expõe rotas REST simples que repassam as chamadas para os endpoints REST do Azure usando `axios` puro — sem SDKs oficiais — para que o funcionamento das requisições HTTP fique visível e didático.
+## 🏛️ Arquitetura Modular do Projeto
 
-Esse backend não tem interface. A ideia é que você (ou uma IA, a partir da documentação abaixo) construa um frontend simples que consuma essas rotas.
+O repositório foi refatorado seguindo princípios de **Separação de Responsabilidades (SoC)** e **Clean Architecture** tanto no Backend (Node.js/Express) quanto no Frontend:
 
-## Pré-requisitos
-
-- [Node.js](https://nodejs.org/) instalado
-- Pelo menos um recurso criado no [Azure Portal](https://portal.azure.com/):
-  - **Azure AI Vision** (para o endpoint de leitura de documentos)
-  - **Azure AI Speech** (para os endpoints de fala)
-
-## Configuração
-
-1. Clone o repositório
-2. `npm install`
-3. Copie `.env.example` para `.env`
-4. Preencha o `.env` com os dados do(s) recurso(s) que você criou (veja a tabela abaixo)
-5. `npm run dev` (ou `npm start`)
-
-O servidor sobe em `http://localhost:3000` (ou na porta definida em `PORT`).
-
-### Variáveis de ambiente
-
-No Portal Azure, dentro do seu recurso, vá em **"Chaves e Ponto de Extremidade"** para encontrar os valores de endpoint, chave e região.
-
-| Variável | Para que serve | Onde encontrar |
-|---|---|---|
-| `PORT` | Porta em que o servidor local vai rodar | Você escolhe (padrão `3000`) |
-| `VISION_ENDPOINT` | Endpoint do recurso Vision | Campo "Ponto de extremidade" do recurso Vision |
-| `VISION_KEY` | Chave do recurso Vision | Campo "CHAVE 1" do recurso Vision |
-| `SPEECH_ENDPOINT` | Endpoint do recurso Speech | Campo "Ponto de extremidade" do recurso Speech |
-| `SPEECH_KEY` | Chave do recurso Speech | Campo "CHAVE 1" do recurso Speech |
-| `SPEECH_REGION` | Região do recurso Speech (ex: `eastus`, `brazilsouth`) | Campo "Local/Região" do recurso Speech |
-
-> Nem todas as regiões suportam todos os serviços (por exemplo, o Fast Transcription não está disponível em todas as regiões). Se receber um erro de "not supported in this region", crie o recurso Speech em outra região.
-
-## Endpoints disponíveis
-
-Todas as rotas ficam sob o prefixo `/api`. Erros sempre voltam no formato `{ "error": "mensagem" }` com o status HTTP correspondente.
-
-### Health check
-
-```
-GET /api/health
+```text
+ai900-proxy-gateway/
+├── server.js                          # Entry point Express, arquivos estáticos e fallback automático de porta
+├── package.json
+├── .env                               # Variáveis de ambiente Azure Vision e Azure Speech
+├── src/                               # BACKEND MODULARIZADO (Camadas MVC/Services)
+│   ├── config/
+│   │   └── env.js                     # Resolução dinâmica e validação de credenciais (.env + headers)
+│   ├── controllers/
+│   │   ├── health.controller.js       # Diagnóstico de saúde e status dos serviços Azure
+│   │   ├── vision.controller.js       # Controlador de OCR de Documentos e Análise Visual 4.0
+│   │   └── speech.controller.js       # Controlador de Transcrição (STT) e Síntese Neural (TTS SSML)
+│   ├── services/
+│   │   ├── vision.service.js          # Integração Axios com Azure Vision 4.0, Document Intelligence e Read v3.2
+│   │   └── speech.service.js          # Integração Axios com Azure Speech Fast Transcription e Neural TTS
+│   ├── routes/
+│   │   ├── index.js                   # Roteador central (/api)
+│   │   ├── vision.routes.js           # Rotas /api/vision/*
+│   │   └── speech.routes.js           # Rotas /api/speech/*
+│   └── middlewares/
+│       ├── upload.js                  # Configuração centralizada do Multer (memória, limite de 25MB)
+│       └── errorHandler.js            # Tratamento global padronizado de erros HTTP/Azure
+└── public/                            # FRONTEND MODULARIZADO (HTML + CSS + JS)
+    ├── index.html                     # Interface semântica e acessível (WCAG AAA)
+    ├── css/
+    │   ├── variables.css              # Design Tokens, Temas (Escuro, Claro, Alto Contraste AAA) e Escalas
+    │   ├── layout.css                 # Grid responsivo, Header Glassmorphism, KPIs e Modais
+    │   └── components.css             # Cartões clínicos, Posologia, Player de Voz, Chat e Telemetria
+    └── js/
+        ├── state.js                   # Estado reativo global, persistência local e Toasts
+        ├── api.js                     # Cliente HTTP de saúde e Inspector de Telemetria AI-900
+        ├── accessibility.js           # Temas, escala tipográfica (A/A+/A++), fonte Atkinson Hyperlegible
+        ├── speech.js                  # Gravador Web Audio API (WAV PCM 16-bit) e Player Neural TTS
+        ├── clinicalParser.js          # Extrator inteligente de receitas/exames brasileiros e Presets
+        ├── vision.js                  # Conversor de imagem (.jfif/.webp -> PNG), Câmera e fluxos Vision
+        ├── chat.js                    # Consultório por voz e chat contextual com a Dra. Clara
+        └── main.js                    # Inicialização, navegação por abas e eventos de Drag & Drop
 ```
 
-Resposta: `{ "status": "ok" }`. Use para confirmar que o servidor está no ar.
+---
 
-### Vision — Leitura de documentos (OCR)
+## 🚀 Como Executar
 
-Extrai texto e layout de um documento (PDF ou imagem) usando o Azure AI Document Intelligence.
-
-```
-POST /api/vision/document-intelligence
-Content-Type: multipart/form-data
-```
-
-| Campo (form-data) | Tipo | Obrigatório | Descrição |
-|---|---|---|---|
-| `file` | arquivo | sim | PDF ou imagem a ser analisada |
-
-**Resposta (200):** JSON com o resultado da análise, incluindo `analyzeResult.content` (texto extraído do documento).
-
-Essa chamada pode levar de 10 a 20 segundos para responder — o backend faz o polling do resultado internamente, então basta aguardar.
-
-Exemplo com `curl`:
-```bash
-curl -X POST http://localhost:3000/api/vision/document-intelligence \
-  -F "file=@caminho/para/documento.pdf"
-```
-
-### Speech — Áudio para texto (transcrição)
-
-Transcreve um arquivo de áudio para texto.
-
-```
-POST /api/speech/fast-transcription
-Content-Type: multipart/form-data
-```
-
-| Campo (form-data) | Tipo | Obrigatório | Descrição |
-|---|---|---|---|
-| `audio` | arquivo | sim | Áudio a ser transcrito (wav, mp3, ogg, flac, etc.) |
-| `locales` | texto | não | Idioma(s) esperado(s), separados por vírgula (ex: `pt-BR` ou `pt-BR,en-US`). Padrão: `pt-BR` |
-
-**Resposta (200):** JSON com `durationMilliseconds`, `combinedPhrases` (texto completo transcrito) e `phrases` (trechos com timestamps).
-
-Exemplo com `curl`:
-```bash
-curl -X POST http://localhost:3000/api/speech/fast-transcription \
-  -F "audio=@caminho/para/audio.wav" \
-  -F "locales=pt-BR"
-```
-
-### Speech — Texto para áudio
-
-Converte um texto em um arquivo de áudio (mp3) falado.
-
-```
-POST /api/speech/text-to-speech
-Content-Type: application/json
-```
-
-| Campo (JSON) | Tipo | Obrigatório | Descrição |
-|---|---|---|---|
-| `text` | string | sim | Texto a ser convertido em fala |
-| `locale` | string | não | Idioma da voz (ex: `pt-BR`). Padrão: `pt-BR` |
-| `voice` | string | não | Nome da voz (ex: `pt-BR-FranciscaNeural`). Padrão: `pt-BR-FranciscaNeural` |
-| `outputFormat` | string | não | Formato de saída do áudio. Padrão: `audio-16khz-128kbitrate-mono-mp3` |
-
-**Resposta (200):** arquivo de áudio binário (`Content-Type: audio/mpeg`) — não é JSON.
-
-Exemplo com `curl` (salva o áudio em `saida.mp3`):
-```bash
-curl -X POST http://localhost:3000/api/speech/text-to-speech \
-  -H "Content-Type: application/json" \
-  -d '{"text":"Olá, mundo!"}' \
-  --output saida.mp3
-```
-
-## Construindo um frontend com IA
-
-Este README foi escrito para ser usado como contexto de um prompt. Você pode colar o conteúdo da seção **"Endpoints disponíveis"** para uma IA (ChatGPT, Claude, etc.) e pedir algo como:
-
-> "Crie uma página HTML/JS simples que consome os endpoints `POST /api/vision/document-intelligence`, `POST /api/speech/fast-transcription` e `POST /api/speech/text-to-speech` descritos abaixo, rodando em `http://localhost:3000`."
-
-E colar as tabelas de cada endpoint. Isso é suficiente para a IA gerar os formulários de upload e as chamadas `fetch` corretas.
-
-## Estrutura
-
-```
-src/
-  routes/       -> rotas Express (/api/vision, /api/speech)
-  services/     -> chamadas HTTP (axios) para as APIs REST do Azure
-  middlewares/  -> tratamento de erros
-server.js       -> ponto de entrada (Express, dotenv, cors)
-```
-
-## Status
-
-Endpoints implementados:
-- Vision: leitura de documentos (`document-intelligence`)
-- Speech: transcrição de áudio (`fast-transcription`) e conversão de texto em fala (`text-to-speech`)
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Inicie o servidor em modo de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+3. Acesse no navegador:
+   👉 **[http://localhost:3000](http://localhost:3000)**

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedLens AI — Copiloto de Saúde & Acessibilidade (Projeto Integrador AI-900)</title>
+
+  <!-- Fontes Tipográficas & Acessibilidade (Atkinson Hyperlegible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Folhas de Estilo Modularizadas -->
+  <link rel="stylesheet" href="public/css/variables.css" />
+  <link rel="stylesheet" href="public/css/layout.css" />
+  <link rel="stylesheet" href="public/css/components.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE ACESSIBILIDADE E STATUS DOS SERVIÇOS AZURE AI-900 -->
+  <div class="a11y-topbar" role="region" aria-label="Barra de Acessibilidade e Status Azure AI-900">
+    <div class="a11y-left">
+      <div class="service-pill" title="Status do Backend Node.js Express">
+        <span class="status-dot" id="dotGateway"></span>
+        <span id="txtGateway">Gateway...</span>
+      </div>
+      <div class="service-pill" title="Azure AI Speech (Fast Transcription STT & Neural TTS)">
+        <span class="status-dot" id="dotSpeech"></span>
+        <span id="txtSpeech">Azure Speech</span>
+      </div>
+      <div class="service-pill" title="Azure AI Vision (Document Intelligence & Image Analysis 4.0)">
+        <span class="status-dot" id="dotVision"></span>
+        <span id="txtVision">Azure Vision</span>
+      </div>
+    </div>
+
+    <div class="a11y-right">
+      <span style="color: var(--text-muted); font-weight: 600;">Acessibilidade:</span>
+      <button class="a11y-btn" onclick="setFontScale('normal')" id="btnFontNormal" title="Tamanho de fonte padrão">A</button>
+      <button class="a11y-btn" onclick="setFontScale('large')" id="btnFontLarge" title="Texto grande">A+</button>
+      <button class="a11y-btn" onclick="setFontScale('xlarge')" id="btnFontXLarge" title="Texto extra grande para baixa visão">A++</button>
+      <button class="a11y-btn" onclick="toggleDyslexicFont()" id="btnDyslexic" title="Fonte hiperlegível (Atkinson Hyperlegible)">Fonte Legível</button>
+      <button class="a11y-btn" onclick="cycleTheme()" id="btnTheme" title="Alternar entre Escuro, Claro e Alto Contraste AAA">🌓 Tema: Escuro</button>
+      <button class="a11y-btn active" onclick="toggleAutoSpeak()" id="btnAutoSpeak" title="Ler respostas automaticamente em voz alta">🔊 Auto-Voz: ON</button>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="main-header">
+    <div class="brand-group">
+      <div class="brand-logo" aria-hidden="true">🩺</div>
+      <div class="brand-title">
+        <h1>
+          MedLens AI
+          <span class="badge-ai900">Microsoft AI-900</span>
+        </h1>
+        <p>Copiloto Multimodal de Saúde, Leitura de Receitas/Exames e Acessibilidade Visual & Auditiva</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Módulos do MedLens AI">
+      <button class="nav-tab active" role="tab" aria-selected="true" onclick="switchTab('tab-docs', this)">
+        📄 1. Receitas, Exames & Bulas (OCR)
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('tab-vision', this)">
+        👁️ 2. Identificador Visual (Visão 4.0)
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('tab-voice', this)">
+        🎙️ 3. Consultório por Voz & Chat
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('tab-ai900', this)">
+        ⚙️ 4. Painel AI-900 & Chaves
+      </button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+
+    <!-- FAIXA DE INDICADORES CLÍNICOS E TELEMETRIA RÁPIDA -->
+    <div class="kpi-strip" aria-label="Resumo do Contexto Clínico">
+      <div class="kpi-card">
+        <div class="kpi-icon">📋</div>
+        <div class="kpi-content">
+          <span>Documento Ativo</span>
+          <strong id="kpiActiveDoc">Aguardando envio</strong>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">💊</div>
+        <div class="kpi-content">
+          <span>Itens Extraídos</span>
+          <strong id="kpiMedsCount">0 item(ns)</strong>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⚠️</div>
+        <div class="kpi-content">
+          <span>Alertas de Segurança</span>
+          <strong id="kpiAlertsCount">0 orientação(ões)</strong>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-content">
+          <span>Latência Azure Cloud</span>
+          <strong id="kpiLatency">-- ms</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA GLOBAL DE REPRODUÇÃO DE VOZ NEURAL AZURE -->
+    <div class="global-tts-bar" id="globalTtsBar" role="status" aria-live="polite">
+      <div class="tts-info">
+        <div class="tts-wave" id="ttsWaveAnim">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <strong style="font-size: 0.88rem; display: block;" id="ttsStatusTitle">Voz Neural Azure em reprodução</strong>
+          <span style="font-size: 0.78rem; color: var(--text-muted);" id="ttsStatusSubtitle">pt-BR-FranciscaNeural</span>
+        </div>
+      </div>
+      <audio id="globalAudioPlayer" controls style="height: 36px; flex: 1; max-width: 420px;"></audio>
+      <button class="btn btn-secondary" onclick="stopGlobalAudio()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">⏹️ Parar</button>
+    </div>
+
+    <!-- ========================================================================
+         ABA 1: LEITOR DE RECEITAS, EXAMES E BULAS (DOCUMENT INTELLIGENCE & OCR)
+         ======================================================================== -->
+    <section id="tab-docs" class="tab-panel active" role="tabpanel">
+      <div class="grid-2col">
+        <!-- Coluna Esquerda: Entrada de Documento -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📄 Enviar Receita, Exame ou Bula</h2>
+              <p class="card-subtitle">Extraia texto, posologia e horários via Azure Vision OCR & Document Intelligence</p>
+            </div>
+          </div>
+
+          <input type="file" id="docFileInput" accept=".pdf,image/*,.jfif" style="display: none;" onchange="handleDocFileSelected(event)" />
+
+          <div class="upload-zone" id="docDropZone" onclick="document.getElementById('docFileInput').click()">
+            <span class="upload-icon">📋</span>
+            <h4>Clique ou arraste PDF / Foto da Receita</h4>
+            <p>Suporta JPG, PNG, JFIF, WEBP e PDF (Receitas, Exames e Bulas)</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" style="flex: 1;" onclick="document.getElementById('docFileInput').click()">
+              📁 Escolher Arquivo
+            </button>
+            <button class="btn btn-secondary" onclick="openCameraModal('doc')">
+              📷 Usar Câmera
+            </button>
+          </div>
+
+          <!-- Preview do documento enviado ou gerado -->
+          <div class="preview-box" id="docPreviewBox">
+            <img id="docPreviewImg" alt="Pré-visualização do documento médico" />
+            <div class="preview-meta">
+              <span id="docFileName">documento.png</span>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span id="docServiceBadge" class="badge-ai900">Pronto</span>
+                <button class="a11y-btn btn-remove-media" onclick="clearDocumentMedia()" title="Remover foto/documento e limpar análise">
+                  🗑️ Remover Foto
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exemplos Rápidos para Demonstração em Aula -->
+          <div style="margin-top: 1.25rem;">
+            <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">
+              ⚡ Casos Clínicos para Demonstração Imediata (1-Clique):
+            </label>
+            <div class="presets-grid">
+              <button class="preset-btn" onclick="runClinicalPreset('receita')">
+                <strong>💊 Receita Médica</strong>
+                <span>Amoxicilina + Losartana + Dipirona (Horários e Doses)</span>
+              </button>
+              <button class="preset-btn" onclick="runClinicalPreset('exame')">
+                <strong>🩸 Exame de Sangue</strong>
+                <span>Hemograma + Glicose + Colesterol (Valores de Referência)</span>
+              </button>
+              <button class="preset-btn" onclick="runClinicalPreset('bula')">
+                <strong>📦 Bula de Remédio</strong>
+                <span>Contraindicações, efeitos e cuidados para idosos</span>
+              </button>
+              <button class="preset-btn" onclick="runClinicalPreset('alta')">
+                <strong>🏥 Resumo de Alta</strong>
+                <span>Plano de cuidados pós-consulta e sinais de alerta</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Resultado Estruturado e Acessível -->
+        <div class="card" id="docResultCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="docResultTitle">✨ Explicação Descomplicada & Posologia</h2>
+              <p class="card-subtitle" id="docResultSubtitle">Envie uma foto de receita ou escolha um caso clínico ao lado para extrair os medicamentos e ouvir em voz alta.</p>
+            </div>
+            <div class="btn-row" style="margin-top: 0;">
+              <button class="btn btn-primary" id="btnSpeakDocSummary" onclick="speakCurrentDocAnalysis()" disabled>
+                🔊 Ouvir Explicação em Voz Neural
+              </button>
+              <button class="btn btn-secondary" onclick="askInChatAboutDoc()" id="btnAskDocChat" disabled>
+                💬 Tirar Dúvida por Voz/Chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Resumo em Linguagem Simples -->
+          <div class="summary-banner" id="docSummaryBanner">
+            <div class="summary-banner-header">
+              <h3>🗣️ Resumo Falado da Receita / Documento</h3>
+              <span class="badge-ai900" id="docSourceTag">Aguardando Documento</span>
+            </div>
+            <p class="summary-text" id="docSimpleSummary">
+              Olá! Eu sou o <strong>MedLens AI</strong>. Envie a foto de qualquer receita médica, exame ou bula ao lado (inclusive arquivos <code>.jfif</code>, <code>.jpg</code> ou <code>.png</code>) para que eu extraia o texto via Azure Vision OCR, monte os cartões de medicamentos e leia todas as orientações com voz neural!
+            </p>
+          </div>
+
+          <!-- Alertas de Segurança -->
+          <div id="docAlertsSection" style="display: none;">
+            <h3 style="font-size: 0.96rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+              ⚠️ Alertas Importantes de Segurança e Uso
+            </h3>
+            <div class="alerts-list" id="docAlertsList"></div>
+          </div>
+
+          <!-- Quadro de Posologia e Horários -->
+          <div id="docMedsSection" style="display: none;">
+            <h3 style="font-size: 0.96rem; margin-bottom: 0.4rem;">
+              ⏰ Medicamentos e Orientações Identificados na Receita
+            </h3>
+            <div class="med-cards-grid" id="docMedsGrid"></div>
+          </div>
+
+          <!-- Explicador de Biomarcadores (Exames) -->
+          <div id="docExamsSection" style="display: none;">
+            <h3 style="font-size: 0.96rem; margin-bottom: 0.6rem;">
+              🔬 Indicadores do Exame Explicados
+            </h3>
+            <div class="biomarker-list" id="docExamsList"></div>
+          </div>
+
+          <!-- Texto Extraído pelo OCR -->
+          <div style="margin-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">
+                🔍 Texto Extraído pelo OCR (POST /api/vision/document-intelligence):
+              </span>
+              <button class="a11y-btn" onclick="speakText(document.getElementById('docRawOcrText').innerText)">🔊 Ler Texto Bruto</button>
+            </div>
+            <div class="raw-ocr-box" id="docRawOcrText">Nenhum texto extraído ainda.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ABA 2: IDENTIFICADOR VISUAL DE MEDICAMENTOS & ACESSIBILIDADE (VISION 4.0)
+         ======================================================================== -->
+    <section id="tab-vision" class="tab-panel" role="tabpanel">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">👁️ Lente de Acessibilidade Visual (Vision 4.0)</h2>
+              <p class="card-subtitle">Ideal para pessoas com baixa visão ou idosos: fotografe uma caixa de remédio, frasco ou visor digital para audiodescrição.</p>
+            </div>
+          </div>
+
+          <input type="file" id="visionFileInput" accept="image/*,.jfif" style="display: none;" onchange="handleVisionFileSelected(event)" />
+
+          <div class="upload-zone" onclick="document.getElementById('visionFileInput').click()">
+            <span class="upload-icon">📸</span>
+            <h4>Enviar Foto de Embalagem, Caixa de Remédio ou Objeto</h4>
+            <p>Usa <code>POST /api/vision/image-analysis</code> (Caption, Read, Tags & Objects)</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" style="flex: 1;" onclick="document.getElementById('visionFileInput').click()">
+              🖼️ Escolher Imagem
+            </button>
+            <button class="btn btn-secondary" onclick="openCameraModal('vision')">
+              📷 Fotografar Agora
+            </button>
+          </div>
+
+          <div class="preview-box" id="visionPreviewBox">
+            <img id="visionPreviewImg" alt="Imagem analisada pela Visão Computacional" />
+            <div class="preview-meta">
+              <span id="visionFileName">imagem.png</span>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span class="badge-ai900">Azure Vision 4.0</span>
+                <button class="a11y-btn btn-remove-media" onclick="clearVisionMedia()" title="Remover imagem e limpar análise">
+                  🗑️ Remover Foto
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">
+              ⚡ Testar Identificador Visual com Embalagens Geradas (Envia Imagem Real para a API):
+            </label>
+            <div class="presets-grid">
+              <button class="preset-btn" onclick="runVisionBoxSample('losartana')">
+                <strong>📦 Caixa: Losartana 50mg</strong>
+                <span>Gera imagem da caixa e analisa rótulo, dosagem e tarja</span>
+              </button>
+              <button class="preset-btn" onclick="runVisionBoxSample('amoxicilina')">
+                <strong>📦 Caixa: Amoxicilina 500mg</strong>
+                <span>Antibiótico com aviso de prescrição e validade</span>
+              </button>
+              <button class="preset-btn" onclick="runVisionBoxSample('insulina')">
+                <strong>💉 Frasco: Insulina NPH</strong>
+                <span>Identificação visual de cuidado térmico e via subcutânea</span>
+              </button>
+              <button class="preset-btn" onclick="runVisionBoxSample('termometro')">
+                <strong>🌡️ Visor: Medidor de Pressão</strong>
+                <span>Leitura de visor digital 135/85 mmHg para baixa visão</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🔊 Audiodescrição & Detecção por Visão Computacional</h2>
+              <p class="card-subtitle">Resultado combinando Azure AI Vision Image Analysis + Assistente de Acessibilidade</p>
+            </div>
+            <button class="btn btn-primary" id="btnSpeakVision" onclick="speakVisionResult()" disabled>
+              🔊 Ouvir Audiodescrição
+            </button>
+          </div>
+
+          <div class="summary-banner">
+            <div class="summary-banner-header">
+              <h3>👁️‍🗨️ O que está na sua frente (Audiodescrição)</h3>
+              <span class="badge-ai900" id="visionConfidenceBadge">Aguardando foto</span>
+            </div>
+            <p class="summary-text" id="visionAudioDescription">
+              Envie uma foto ou clique em uma das embalagens de exemplo ao lado. Eu vou descrever as cores, o nome do medicamento em destaque, a miligramagem e os avisos da caixa em voz alta para que você tenha total segurança.
+            </p>
+          </div>
+
+          <div style="margin-bottom: 1.15rem;">
+            <h3 style="font-size: 0.94rem; margin-bottom: 0.4rem;">🏷️ Tags e Objetos Detectados (Confiança da IA):</h3>
+            <div class="vision-tags" id="visionTagsContainer">
+              <span class="vision-tag">Nenhuma imagem analisada ainda</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 0.94rem; margin-bottom: 0.4rem;">📝 Textos Lidos na Embalagem / Visor (Azure Read API):</h3>
+            <div class="raw-ocr-box" id="visionExtractedText">Aguardando leitura óptica da imagem...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ABA 3: CONSULTÓRIO POR VOZ & CHAT MULTIMODAL (SPEECH STT + TTS + CHAT)
+         ======================================================================== -->
+    <section id="tab-voice" class="tab-panel" role="tabpanel">
+      <div class="chat-layout">
+        <!-- Painel de Voz (Microfone ao vivo + Upload de Áudio) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🎙️ Fale com o MedLens AI</h2>
+              <p class="card-subtitle">Grave sua dúvida no microfone ou envie um áudio para transcrição instantânea no Azure Speech</p>
+            </div>
+          </div>
+
+          <div class="voice-recorder-box">
+            <button class="mic-circle-btn" id="btnMicRecord" onclick="toggleMicrophoneRecording()" title="Clique para iniciar ou parar gravação de voz">
+              🎙️
+            </button>
+            <div class="mic-timer" id="micTimerDisplay">00:00</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);" id="micStatusText">
+              Clique no microfone para gravar sua pergunta por voz (converte automaticamente para WAV compatível com Azure STT)
+            </p>
+
+            <input type="file" id="audioUploadInput" accept="audio/*" style="display: none;" onchange="handleAudioFileUpload(event)" />
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 0.4rem;" onclick="document.getElementById('audioUploadInput').click()">
+              📂 Ou Enviar Arquivo de Áudio (.wav, .mp3, .ogg)
+            </button>
+          </div>
+
+          <!-- Contexto Clínico Ativo -->
+          <div style="margin-top: 1.2rem; padding: 0.95rem; border-radius: 0.85rem; background: var(--bg-elevated); border: 1px solid var(--border);">
+            <strong style="font-size: 0.84rem; display: block; margin-bottom: 0.3rem; color: var(--primary);">
+              📌 Documento / Contexto Ativo na Consulta:
+            </strong>
+            <p style="font-size: 0.82rem; color: var(--text-secondary);" id="activeContextBadge">
+              Nenhum documento carregado ainda (você pode perguntar sobre qualquer medicamento, sintoma ou exame, ou carregar uma receita na Aba 1).
+            </p>
+          </div>
+
+          <!-- Configurações Rápidas de Voz -->
+          <div style="margin-top: 1rem;" class="form-group">
+            <label for="voiceSelectQuick">🗣️ Voz Neural do Azure (Text-to-Speech):</label>
+            <select id="voiceSelectQuick" class="form-control" onchange="syncVoiceSettings(this.value)">
+              <option value="pt-BR-FranciscaNeural">Francisca Neural (Acolhedora / Natural)</option>
+              <option value="pt-BR-AntonioNeural">Antonio Neural (Voz Masculina Clara)</option>
+              <option value="pt-BR-ThalitaNeural">Thalita Neural (Jovem / Suave)</option>
+              <option value="pt-BR-BrendaNeural">Brenda Neural (Articulada)</option>
+              <option value="pt-BR-JulioNeural">Julio Neural (Calmo / Pausado)</option>
+            </select>
+          </div>
+
+          <div style="margin-top: 0.75rem;" class="form-group">
+            <label for="voiceRateQuick">🐢 Velocidade da Fala (Acessibilidade Auditiva):</label>
+            <select id="voiceRateQuick" class="form-control">
+              <option value="-20%">0.8x — Pausado (Ideal para Idosos)</option>
+              <option value="0%" selected>1.0x — Velocidade Natural</option>
+              <option value="+20%">1.2x — Rápido / Dinâmico</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Área de Chat Multimodal -->
+        <div class="card chat-box">
+          <div class="card-header" style="margin-bottom: 0.65rem; padding-bottom: 0.65rem;">
+            <div>
+              <h2 class="card-title">💬 Assistente Virtual de Saúde & Orientação</h2>
+              <p class="card-subtitle">Respostas educativas em texto e voz neural sintetizada pelo Azure Speech</p>
+            </div>
+            <button class="a11y-btn" onclick="clearChatHistory()">🗑️ Limpar Conversa</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessagesArea" aria-live="polite">
+            <div class="chat-msg bot">
+              <div class="chat-avatar">IA</div>
+              <div class="chat-bubble">
+                Olá! Eu sou a <strong>Dra. Clara (MedLens AI)</strong>, sua assistente de saúde acessível. <br><br>
+                Você pode <strong>gravar sua voz no microfone ao lado</strong>, enviar um arquivo de áudio, ou digitar sua dúvida abaixo. Se você já analisou uma receita ou exame na Aba 1, eu já conheço os detalhes dele e posso responder perguntas específicas!
+                <div class="chat-bubble-actions">
+                  <button class="a11y-btn" onclick="speakText('Olá! Eu sou a Doutora Clara do MedLens AI, sua assistente de saúde acessível. Você pode gravar sua voz no microfone ao lado ou digitar sua dúvida sobre receitas, remédios e exames.')">
+                    🔊 Ouvir Boas-Vindas
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-prompts">
+            <button class="chip-btn" onclick="sendQuickChat('Quais cuidados devo ter ao tomar Losartana e Amoxicilina no mesmo dia?')">💊 Losartana + Amoxicilina</button>
+            <button class="chip-btn" onclick="sendQuickChat('Explique de forma bem simples o que significa glicose em 118 mg/dL no exame de sangue.')">🩸 O que é Glicose 118?</button>
+            <button class="chip-btn" onclick="sendQuickChat('Esqueci de tomar meu remédio de pressão no horário da manhã. O que devo fazer?')">⏰ Esqueci a dose</button>
+            <button class="chip-btn" onclick="sendQuickChat('Como organizar os remédios de um idoso para evitar confusão entre manhã e noite?')">👵 Dicas para Idosos</button>
+          </div>
+
+          <div class="chat-input-row">
+            <input
+              type="text"
+              id="chatInputText"
+              class="chat-input"
+              placeholder="Digite sua pergunta sobre medicamentos, exames ou receitas..."
+              onkeydown="if(event.key === 'Enter') handleSendChatMessage()"
+            />
+            <button class="btn btn-primary" id="btnSendChat" onclick="handleSendChatMessage()">
+              Enviar ➤
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ABA 4: PAINEL TÉCNICO AI-900, ESTÚDIO TTS E CONFIGURAÇÃO DE CHAVES
+         ======================================================================== -->
+    <section id="tab-ai900" class="tab-panel" role="tabpanel">
+      <div class="grid-2col">
+        <!-- Configurações de Chaves e Credenciais -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🔑 Configuração de Chaves (AI-900 & LLM)</h2>
+              <p class="card-subtitle">As chaves do Azure são lidas do arquivo <code>.env</code> do backend, mas você também pode configurar ou sobrepor aqui para testes.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label for="cfgGeminiKey">✨ Google AI Studio API Key (Gemini — Opcional para enriquecimento LLM):</label>
+              <input type="password" id="cfgGeminiKey" class="form-control" placeholder="Cole sua chave AIzaSy... (Possui extrator clínico inteligente nativo)" />
+            </div>
+
+            <div class="form-group">
+              <label for="cfgGeminiModel">Modelo Generativo:</label>
+              <select id="cfgGeminiModel" class="form-control">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado)</option>
+                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cfgGatewayUrl">URL do Backend Gateway:</label>
+              <input type="text" id="cfgGatewayUrl" class="form-control" value="http://localhost:3000/api" />
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+              <label>👁️ Sobreposição Opcional Azure Vision (Caso queira testar outro recurso sem editar o <code>.env</code>):</label>
+            </div>
+
+            <div class="form-group">
+              <label for="cfgVisionEndpoint">VISION_ENDPOINT:</label>
+              <input type="text" id="cfgVisionEndpoint" class="form-control" placeholder="https://seu-recurso.cognitiveservices.azure.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="cfgVisionKey">VISION_KEY:</label>
+              <input type="password" id="cfgVisionKey" class="form-control" placeholder="Chave 1 do Azure Vision" />
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 1.1rem;">
+            <button class="btn btn-primary" onclick="saveSettingsAndCheckHealth()">
+              💾 Salvar & Testar Conexão com Gateway
+            </button>
+          </div>
+
+          <!-- Estúdio Direto de Teste Text-to-Speech -->
+          <div style="margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border);">
+            <h3 style="font-size: 0.98rem; margin-bottom: 0.5rem;">🔊 Estúdio de Teste Direto — Azure Neural TTS</h3>
+            <textarea id="ttsStudioText" class="form-control" rows="3" style="width: 100%; margin-bottom: 0.6rem;">Olá professor e colegas da trilha Microsoft AI-900! Este áudio está sendo sintetizado em tempo real pelo serviço Azure AI Speech através do nosso Gateway Node.js.</textarea>
+            <button class="btn btn-accent" onclick="speakText(document.getElementById('ttsStudioText').value)">
+              ▶️ Sintetizar Voz no Azure Speech (POST /api/speech/text-to-speech)
+            </button>
+          </div>
+        </div>
+
+        <!-- Console de Telemetria das Rotas Azure AI-900 -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">📡 Inspector de Requisições Azure AI-900</h2>
+              <p class="card-subtitle">Monitoramento didático em tempo real de todas as chamadas HTTP ao backend</p>
+            </div>
+            <button class="a11y-btn" onclick="clearTelemetryLogs()">Limpar Logs</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-bottom: 1rem;">
+            <div style="padding: 0.7rem; border-radius: 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.8rem;">
+              <strong style="color: var(--primary);">POST /api/vision/document-intelligence</strong>
+              <p style="color: var(--text-muted);">OCR Inteligente (Vision 4.0 Read + Document Intelligence + Read v3.2)</p>
+            </div>
+            <div style="padding: 0.7rem; border-radius: 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.8rem;">
+              <strong style="color: var(--primary);">POST /api/vision/image-analysis</strong>
+              <p style="color: var(--text-muted);">Azure AI Vision 4.0 (Caption, Read, Objects & Tags)</p>
+            </div>
+            <div style="padding: 0.7rem; border-radius: 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.8rem;">
+              <strong style="color: var(--accent);">POST /api/speech/fast-transcription</strong>
+              <p style="color: var(--text-muted);">Azure Speech-to-Text (Transcrição rápida de voz/áudio pt-BR)</p>
+            </div>
+            <div style="padding: 0.7rem; border-radius: 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.8rem;">
+              <strong style="color: var(--accent);">POST /api/speech/text-to-speech</strong>
+              <p style="color: var(--text-muted);">Azure Neural TTS via SSML (Vozes neurais com controle de prosódia)</p>
+            </div>
+          </div>
+
+          <div class="telemetry-log" id="telemetryLogBox">
+            <div class="log-entry">Sistema MedLens AI inicializado. Aguardando chamadas aos serviços de IA...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE CÂMERA AO VIVO (PARA DOCUMENTOS OU EMBALAGENS) -->
+  <div id="cameraModal" class="modal-backdrop">
+    <div class="card" style="max-width: 560px; width: 100%;">
+      <div class="card-header">
+        <h3 class="card-title">📷 Capturar Foto pela Câmera</h3>
+        <button class="a11y-btn" onclick="closeCameraModal()">✖ Fechar</button>
+      </div>
+      <video id="cameraVideo" autoplay playsinline style="width: 100%; border-radius: 0.75rem; background: #000; max-height: 360px;"></video>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button class="btn btn-secondary" onclick="closeCameraModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="capturePhotoFromCamera()">📸 Capturar e Analisar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE NOTIFICAÇÕES TOAST -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- MÓDULOS JAVASCRIPT SEPARADOS POR RESPONSABILIDADE -->
+  <script src="public/js/state.js"></script>
+  <script src="public/js/api.js"></script>
+  <script src="public/js/accessibility.js"></script>
+  <script src="public/js/speech.js"></script>
+  <script src="public/js/clinicalParser.js"></script>
+  <script src="public/js/vision.js"></script>
+  <script src="public/js/chat.js"></script>
+  <script src="public/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* ==========================================================================
+   DESIGN TOKENS, TEMAS E VARIÁVEIS DE ACESSIBILIDADE (WCAG AA / AAA)
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  --bg-app: #060b14;
+  --bg-ambient: radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.12), transparent 38%),
+                radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.1), transparent 38%);
+  --bg-surface: #0d1526;
+  --bg-elevated: #162238;
+  --bg-card-hover: #1c2b46;
+  --bg-glass: rgba(13, 21, 38, 0.84);
+  --border: #233452;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-highlight: #38bdf8;
+  --primary: #0ea5e9;
+  --primary-hover: #0284c7;
+  --primary-soft: rgba(14, 165, 233, 0.15);
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-primary: #02131d;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.55);
+  --radius-sm: 0.55rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.2rem;
+}
+
+[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-ambient: radial-gradient(circle at 10% 8%, rgba(2, 132, 199, 0.08), transparent 40%),
+                radial-gradient(circle at 90% 12%, rgba(5, 150, 105, 0.07), transparent 40%);
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-card-hover: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --border: #cbd5e1;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-highlight: #0284c7;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-soft: rgba(2, 132, 199, 0.1);
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-on-primary: #ffffff;
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.12);
+  --focus-ring: 0 0 0 3px rgba(2, 132, 199, 0.4);
+}
+
+[data-theme="contrast"] {
+  --bg-app: #000000;
+  --bg-ambient: none;
+  --bg-surface: #050505;
+  --bg-elevated: #111111;
+  --bg-card-hover: #1a1a1a;
+  --bg-glass: #000000;
+  --border: #ffffff;
+  --border-subtle: #ffffff;
+  --border-highlight: #facc15;
+  --primary: #facc15;
+  --primary-hover: #fde047;
+  --primary-soft: rgba(250, 204, 21, 0.24);
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.24);
+  --warning: #fb923c;
+  --warning-soft: rgba(251, 146, 60, 0.28);
+  --danger: #ff4d4d;
+  --danger-soft: rgba(255, 77, 77, 0.28);
+  --text-main: #ffffff;
+  --text-secondary: #fef08a;
+  --text-muted: #e2e8f0;
+  --text-on-primary: #000000;
+  --shadow-sm: none;
+  --shadow: none;
+  --focus-ring: 0 0 0 4px #22d3ee;
+}
+
+/* Escalas Tipográficas Acessíveis */
+html[data-font-scale="normal"] { font-size: 16px; }
+html[data-font-scale="large"] { font-size: 18px; }
+html[data-font-scale="xlarge"] { font-size: 20.5px; }
+
+/* Modo Fonte Hiperlegível (Atkinson Hyperlegible) */
+html[data-dyslexic="true"] body,
+html[data-dyslexic="true"] button,
+html[data-dyslexic="true"] input,
+html[data-dyslexic="true"] select,
+html[data-dyslexic="true"] textarea {
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  letter-spacing: 0.025em;
+  line-height: 1.65;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-app);
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.55;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

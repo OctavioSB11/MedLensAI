@@ -1,18 +1,10 @@
 const express = require('express');
-const multer = require('multer');
-
-const { document_intelligence } = require('../services/vision.service');
+const upload = require('../middlewares/upload');
+const { analyzeDocument, analyzeImage } = require('../controllers/vision.controller');
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() });
 
-router.post('/document-intelligence', upload.single('file'), async (req, res, next) => {
-    try {
-        const result = await document_intelligence(req.file.buffer);
-        res.json(result);
-    } catch (error) {
-        next(error);
-    }
-});
+router.post('/document-intelligence', upload.single('file'), analyzeDocument);
+router.post('/image-analysis', upload.single('file'), analyzeImage);
 
 module.exports = router;
