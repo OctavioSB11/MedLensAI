@@ -1,11 +1,11 @@
-# 🩺 MedLens AI — Copiloto de Saúde & Acessibilidade Médica
+# MedLens AI — Copiloto de Saúde & Acessibilidade Médica
 ### Projeto Integrador Microsoft Azure AI Fundamentals (AI-900)
 
 Aplicação web full-stack, modularizada e acessível que integra **Visão Computacional Dupla (Azure AI Vision 4.0 + Document Intelligence + Read v3.2)**, **Voz Neural & Transcrição (Azure AI Speech STT + TTS)** e **IA Generativa Multimodal** para traduzir receitas médicas, bulas, exames de sangue e embalagens de medicamentos em linguagem simples, visual e auditiva.
 
 ---
 
-## 🏛️ Arquitetura Modular do Projeto
+## Arquitetura Modular do Projeto
 
 O repositório foi refatorado seguindo princípios de **Separação de Responsabilidades (SoC)** e **Clean Architecture** tanto no Backend (Node.js/Express) quanto no Frontend:
 
@@ -50,7 +50,7 @@ ai900-proxy-gateway/
 
 ---
 
-## 🚀 Como Executar
+## Como Executar
 
 1. Instale as dependências:
    ```bash
@@ -61,4 +61,4 @@ ai900-proxy-gateway/
    npm run dev
    ```
 3. Acesse no navegador:
-   👉 **[http://localhost:3000](http://localhost:3000)**
+    **[http://localhost:3000](http://localhost:3000)**
