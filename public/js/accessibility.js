@@ -7,13 +7,13 @@ function applyAccessibilitySettings() {
   document.documentElement.setAttribute('data-font-scale', state.fontScale);
   document.documentElement.setAttribute('data-dyslexic', state.dyslexic ? 'true' : 'false');
 
-  const themeNames = {
-    dark: '🌓 Tema: Escuro',
-    light: '☀️ Tema: Claro',
-    contrast: '👁️ Alto Contraste AAA'
+  const themeLabels = {
+    dark: `${getIcon('moon', 'ui-icon-sm')} Tema: Escuro`,
+    light: `${getIcon('sun', 'ui-icon-sm')} Tema: Claro`,
+    contrast: `${getIcon('eye', 'ui-icon-sm')} Alto Contraste AAA`
   };
   const btnTheme = document.getElementById('btnTheme');
-  if (btnTheme) btnTheme.innerText = themeNames[state.theme] || '🌓 Tema';
+  if (btnTheme) btnTheme.innerHTML = themeLabels[state.theme] || `${getIcon('sunMoon', 'ui-icon-sm')} Tema`;
 
   document.getElementById('btnFontNormal')?.classList.toggle('active', state.fontScale === 'normal');
   document.getElementById('btnFontLarge')?.classList.toggle('active', state.fontScale === 'large');
@@ -23,7 +23,9 @@ function applyAccessibilitySettings() {
   const btnAuto = document.getElementById('btnAutoSpeak');
   if (btnAuto) {
     btnAuto.classList.toggle('active', state.autoSpeak);
-    btnAuto.innerText = state.autoSpeak ? '🔊 Auto-Voz: ON' : '🔇 Auto-Voz: OFF';
+    btnAuto.innerHTML = state.autoSpeak
+      ? `${getIcon('volume', 'ui-icon-sm')} Auto-Voz: ON`
+      : `${getIcon('volumeOff', 'ui-icon-sm')} Auto-Voz: OFF`;
   }
 }
 
@@ -31,7 +33,7 @@ function setFontScale(scale) {
   state.fontScale = scale;
   localStorage.setItem('medlens_font_scale', scale);
   applyAccessibilitySettings();
-  showToast(`Escala de fonte ajustada (${scale.toUpperCase()})`, '🔠');
+  showToast(`Escala tipográfica ajustada (${scale.toUpperCase()})`, 'type');
 }
 
 function toggleDyslexicFont() {
@@ -40,7 +42,7 @@ function toggleDyslexicFont() {
   applyAccessibilitySettings();
   showToast(
     state.dyslexic ? 'Fonte hiperlegível Atkinson ativada' : 'Fonte padrão restaurada',
-    '📖'
+    'bookOpen'
   );
 }
 
@@ -57,7 +59,7 @@ function toggleAutoSpeak() {
   applyAccessibilitySettings();
   showToast(
     state.autoSpeak ? 'Leitura automática em voz alta ativada' : 'Leitura automática desativada',
-    state.autoSpeak ? '🔊' : '🔇'
+    state.autoSpeak ? 'volume' : 'volumeOff'
   );
 }
 

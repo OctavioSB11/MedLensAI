@@ -2,7 +2,7 @@
    CONSULTÓRIO POR VOZ & CHAT MULTIMODAL DE SAÚDE (CHAT.JS)
    ========================================================================== */
 
-function appendChatMessage(role, htmlText, rawSpeechText = '') {
+function appendChatMessage(role, htmlText, rawSpeechText = '', providerLabel = '') {
   const area = document.getElementById('chatMessagesArea');
   if (!area) return;
 
@@ -20,11 +20,20 @@ function appendChatMessage(role, htmlText, rawSpeechText = '') {
   if (role === 'bot' && rawSpeechText) {
     const actions = document.createElement('div');
     actions.className = 'chat-bubble-actions';
+
     const btnSpeak = document.createElement('button');
     btnSpeak.className = 'a11y-btn';
-    btnSpeak.innerText = '🔊 Ouvir Resposta em Voz Neural';
+    btnSpeak.innerHTML = `${getIcon('volume', 'ui-icon-sm')} Ouvir Resposta em Voz Neural`;
     btnSpeak.onclick = () => speakText(rawSpeechText);
     actions.appendChild(btnSpeak);
+
+    if (providerLabel) {
+      const badge = document.createElement('span');
+      badge.className = 'chat-provider-badge';
+      badge.innerText = providerLabel;
+      actions.appendChild(badge);
+    }
+
     bubble.appendChild(actions);
   }
 
@@ -32,16 +41,90 @@ function appendChatMessage(role, htmlText, rawSpeechText = '') {
   msg.appendChild(bubble);
   area.appendChild(msg);
   area.scrollTop = area.scrollHeight;
+  return msg;
+}
+
+function appendTypingIndicator() {
+  const area = document.getElementById('chatMessagesArea');
+  if (!area) return null;
+
+  const msg = document.createElement('div');
+  msg.className = 'chat-msg bot';
+  msg.id = 'chatTypingIndicator';
+
+  const avatar = document.createElement('div');
+  avatar.className = 'chat-avatar';
+  avatar.innerText = 'IA';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble';
+  bubble.innerHTML = `<span class="typing-dots"><span class="spinner"></span> Dra. Clara está analisando sua dúvida...</span>`;
+
+  msg.appendChild(avatar);
+  msg.appendChild(bubble);
+  area.appendChild(msg);
+  area.scrollTop = area.scrollHeight;
+  return msg;
 }
 
 function clearChatHistory() {
+  state.chatHistory = [];
   const area = document.getElementById('chatMessagesArea');
   if (area) area.innerHTML = '';
   appendChatMessage(
     'bot',
-    'Histórico limpo! Como posso ajudar você hoje com suas receitas, exames ou medicamentos?',
-    'Histórico limpo! Como posso ajudar você hoje com suas receitas, exames ou medicamentos?'
+    'Histórico limpo! Pode me perguntar sobre qualquer medicamento, efeito colateral, resultado de exame, interação ou sobre a receita que você carregou.',
+    'Histórico limpo! Pode me perguntar sobre qualquer medicamento, efeito colateral, resultado de exame, interação ou sobre a receita que você carregou.'
   );
+}
+
+function refreshChatQuickPrompts() {
+  const container = document.getElementById('quickPromptsContainer');
+  if (!container) return;
+
+  const suggestions = [];
+
+  if (state.activeDocContext?.medications?.length > 0) {
+    const firstMedName = state.activeDocContext.medications[0].name
+      .replace(/\s+\d+.*$/i, '')
+      .trim();
+    if (firstMedName) {
+      suggestions.push({
+        label: `O que é ${firstMedName}?`,
+        prompt: `O que é e para que serve ${firstMedName}?`
+      });
+      suggestions.push({
+        label: `Efeitos colaterais: ${firstMedName}`,
+        prompt: `Quais são os efeitos colaterais de ${firstMedName}?`
+      });
+    }
+    suggestions.push({
+      label: 'Horários da receita',
+      prompt: 'Quais são os horários e doses dos remédios da minha receita?'
+    });
+  } else if (state.activeDocContext?.biomarkers?.length > 0) {
+    suggestions.push({
+      label: 'O que deu alterado no exame?',
+      prompt: 'O que deu alterado no meu exame e o que significa?'
+    });
+  }
+
+  suggestions.push(
+    { label: 'Para que serve Dipirona?', prompt: 'O que é Dipirona e quais os cuidados?' },
+    { label: 'O que é Omeprazol?', prompt: 'O que é Omeprazol e como devo tomar?' },
+    { label: 'O que significa TGO e TGP?', prompt: 'O que significa TGO e TGP no exame de sangue?' },
+    { label: 'Esqueci a dose', prompt: 'Esqueci de tomar meu remédio no horário. O que devo fazer?' },
+    { label: 'Dicas para Idosos', prompt: 'Como organizar os remédios de um idoso para evitar confusão?' }
+  );
+
+  container.innerHTML = '';
+  suggestions.slice(0, 6).forEach((s) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip-btn';
+    btn.innerText = s.label;
+    btn.onclick = () => sendQuickChat(s.prompt);
+    container.appendChild(btn);
+  });
 }
 
 function sendQuickChat(promptText) {
@@ -58,71 +141,71 @@ async function handleSendChatMessage(fromVoice = false) {
   if (!question) return;
 
   input.value = '';
-  appendChatMessage('user', fromVoice ? `🎙️ <em>(Voz Transcrita):</em> "${question}"` : question);
+  appendChatMessage(
+    'user',
+    fromVoice ? `${getIcon('mic', 'ui-icon-sm')} <em>(Voz Transcrita):</em> "${question}"` : question
+  );
 
   const btn = document.getElementById('btnSendChat');
   btn.disabled = true;
+  const typingEl = appendTypingIndicator();
 
   try {
-    const reply = await generateAssistantReply(question);
-    appendChatMessage('bot', reply, reply);
+    const result = await requestAssistantReply(question);
+    if (typingEl) typingEl.remove();
+
+    const reply = result.reply || 'Não foi possível gerar uma resposta agora.';
+    state.chatHistory.push({ role: 'user', text: question });
+    state.chatHistory.push({ role: 'assistant', text: reply });
+    if (state.chatHistory.length > 20) {
+      state.chatHistory = state.chatHistory.slice(-20);
+    }
+
+    appendChatMessage('bot', reply, reply, result.provider || 'MedLens AI');
+
     if (state.autoSpeak) {
       await speakText(reply);
     }
   } catch (err) {
+    if (typingEl) typingEl.remove();
     appendChatMessage('bot', 'Desculpe, ocorreu um erro ao processar sua dúvida: ' + err.message);
   } finally {
     btn.disabled = false;
   }
 }
 
-async function generateAssistantReply(question) {
-  const apiKey = state.geminiKey || document.getElementById('cfgGeminiKey')?.value.trim();
-  const contextStr = state.activeDocContext
-    ? `Contexto do documento médico ativo do paciente: ${JSON.stringify(state.activeDocContext)}`
-    : 'O paciente ainda não anexou um documento específico.';
+async function requestAssistantReply(question) {
+  const t0 = performance.now();
+  const res = await fetch(`${state.gatewayUrl}/chat`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getCustomHeaders()
+    },
+    body: JSON.stringify({
+      message: question,
+      history: state.chatHistory,
+      activeDocContext: state.activeDocContext,
+      activeVisionContext: state.activeVisionContext
+    })
+  });
 
-  if (apiKey) {
-    try {
-      const model = document.getElementById('cfgGeminiModel')?.value || 'gemini-2.5-flash';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const prompt = `Você é a Dra. Clara (MedLens AI), uma assistente virtual de saúde acessível e acolhedora (Projeto Integrador Microsoft AI-900).
-Responda à dúvida do paciente em português claro, acolhedor, sem jargões difíceis, em no máximo 3 a 4 frases diretas (pois seu texto será transformado em voz pelo Azure Neural TTS). Sempre lembre de confirmar condutas críticas com o médico.
-${contextStr}
+  const ms = Math.round(performance.now() - t0);
+  const data = await res.json();
 
-Pergunta do paciente: ${question}`;
-
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }]
-        })
-      });
-      const data = await res.json();
-      if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
-        return data.candidates[0].content.parts[0].text.trim();
-      }
-    } catch (e) {
-      console.warn('Fallback clínico local acionado:', e);
-    }
+  if (!res.ok) {
+    logTelemetry('ERROR', `POST /api/chat — HTTP ${res.status} (${ms}ms)`, data.error || '');
+    throw new Error(data.error || `Erro HTTP ${res.status}`);
   }
 
-  const q = question.toLowerCase();
-  if (q.includes('losartana') || q.includes('amoxicilina')) {
-    return 'A Losartana e a Amoxicilina não possuem interação perigosa direta entre si e podem ser tomadas no mesmo dia conforme a receita médica. Tome a Losartana todos os dias pela manhã para controlar a pressão, e mantenha a Amoxicilina rigorosamente de 8 em 8 horas até completar os 7 dias.';
-  }
-  if (q.includes('glicose') || q.includes('118') || q.includes('açúcar')) {
-    return 'Uma glicose em jejum de 118 miligramas por decilitro está um pouco acima do limite normal de 99, indicando uma faixa de atenção chamada pré-diabetes. Reduzir açúcares, massas brancas e fazer caminhadas regulares ajuda muito a normalizar esse valor, sempre com acompanhamento médico.';
-  }
-  if (q.includes('esqueci') || q.includes('atrasei') || q.includes('horário')) {
-    return 'Se você esqueceu uma dose do medicamento e ainda está longe do próximo horário, tome assim que lembrar. Porém, se já estiver quase na hora da próxima dose, pule a esquecida e siga o horário normal: nunca tome dois comprimidos juntos para compensar!';
-  }
-  if (q.includes('idoso') || q.includes('organizar') || q.includes('confusão')) {
-    return 'Para organizar os remédios de pessoas idosas com segurança, separe as caixas por cores ou etiquetas grandes de Sol para a manhã e Lua para a noite. Usar um porta-comprimidos semanal e deixar os alertas de voz do MedLens AI ligados evita esquecimentos e doses repetidas.';
-  }
-  if (state.activeDocContext) {
-    return `Com base no seu documento (${state.activeDocContext.title}): ${state.activeDocContext.simpleSummary}`;
-  }
-  return 'Para sua segurança no uso de medicamentos, tome os comprimidos sempre com água, respeite os intervalos da receita médica e nunca interrompa um antibiótico antes do prazo. Se quiser uma análise personalizada, envie a foto de uma receita ou exame na Aba 1!';
+  updateKpiStrip({ latencyMs: ms });
+  logTelemetry(
+    'SUCCESS',
+    `POST /api/chat — 200 OK (${ms}ms)`,
+    `Motor: ${data.provider || 'MedLens'} | Intent: ${data.intent || 'general'}`
+  );
+
+  return data;
 }
+
+window.refreshChatQuickPrompts = refreshChatQuickPrompts;

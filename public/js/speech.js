@@ -112,7 +112,7 @@ async function startMicrophoneRecording() {
     state.isRecording = true;
     state.recordingStartTime = Date.now();
     btn.classList.add('recording');
-    btn.innerText = '⏹️';
+    btn.innerHTML = getIcon('stop', 'ui-icon-lg');
     statusText.innerText = 'Gravando sua voz... Clique novamente para encerrar e transcrever no Azure Speech.';
 
     state.recordingTimerInterval = setInterval(() => {
@@ -134,7 +134,7 @@ async function stopMicrophoneAndTranscribe() {
   state.isRecording = false;
   clearInterval(state.recordingTimerInterval);
   btn.classList.remove('recording');
-  btn.innerText = '🎙️';
+  btn.innerHTML = getIcon('mic', 'ui-icon-lg');
 
   if (state.scriptProcessor) state.scriptProcessor.disconnect();
   if (state.mediaStream) state.mediaStream.getTracks().forEach((t) => t.stop());
@@ -229,7 +229,7 @@ async function transcribeAudioFileAndAsk(file) {
     }
 
     statusText.innerText = `Transcrito com sucesso: "${transcription}"`;
-    showToast(`Voz transcrita em ${ms}ms!`, '🎙️');
+    showToast(`Voz transcrita em ${ms}ms`, 'mic');
     document.getElementById('chatInputText').value = transcription;
     await handleSendChatMessage(true);
   } catch (err) {

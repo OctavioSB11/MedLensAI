@@ -67,10 +67,10 @@ function clearDocumentMedia() {
 
   state.activeDocContext = null;
 
-  document.getElementById('docResultTitle').innerText = '✨ Explicação Descomplicada & Posologia';
+  document.getElementById('docResultTitle').innerHTML = `${getIcon('sparkles')} Explicação Descomplicada & Posologia`;
   document.getElementById('docSourceTag').innerText = 'Aguardando Documento';
   document.getElementById('docSimpleSummary').innerHTML =
-    'Olá! Eu sou o <strong>MedLens AI</strong>. Envie a foto de qualquer receita médica, exame ou bula ao lado (inclusive arquivos <code>.jfif</code>, <code>.jpg</code> ou <code>.png</code>) para que eu extraia o texto via Azure Vision OCR, monte os cartões de medicamentos e leia todas as orientações com voz neural!';
+    'Olá! Eu sou o <strong>MedLens AI</strong>. Envie a foto de qualquer receita médica, exame ou bula ao lado (inclusive arquivos <code>.jfif</code>, <code>.jpg</code> ou <code>.png</code>) para que eu extraia o texto via Azure Vision OCR, monte os cartões de medicamentos e leia todas as orientações com voz neural.';
 
   document.getElementById('docAlertsSection').style.display = 'none';
   document.getElementById('docAlertsList').innerHTML = '';
@@ -86,13 +86,15 @@ function clearDocumentMedia() {
   document.getElementById('activeContextBadge').innerText =
     'Nenhum documento carregado ainda (você pode perguntar sobre qualquer medicamento, sintoma ou exame, ou carregar uma receita na Aba 1).';
 
+  if (typeof refreshChatQuickPrompts === 'function') refreshChatQuickPrompts();
+
   updateKpiStrip({
     docTitle: 'Aguardando envio',
     medsCount: 0,
     alertsCount: 0
   });
 
-  showToast('Foto/documento removido com sucesso.', '🗑️');
+  showToast('Foto/documento removido com sucesso.', 'trash');
 }
 
 async function processDocumentFile(file) {
@@ -151,7 +153,7 @@ async function processDocumentFile(file) {
     }
 
     updateKpiStrip({ latencyMs: ms });
-    showToast(`Documento lido em ${ms}ms pelo Azure!`, '📄');
+    showToast(`Documento lido em ${ms}ms pelo Azure`, 'fileText');
     logTelemetry(
       'SUCCESS',
       `POST /api/vision/document-intelligence — 200 OK (${ms}ms)`,
@@ -162,7 +164,7 @@ async function processDocumentFile(file) {
     logTelemetry('ERROR', 'POST /api/vision/document-intelligence', err.message);
     badgeEl.innerText = 'Erro no OCR';
     usedService = 'Aviso de Leitura';
-    showToast('Erro ao consultar OCR: ' + err.message, '⚠️');
+    showToast('Erro ao consultar OCR: ' + err.message, 'alertTriangle');
   }
 
   await buildStructuredClinicalView(extractedText, preparedFile, usedService);
@@ -268,7 +270,7 @@ ${ocrText || '(Extrair diretamente da imagem anexada)'}`
 function renderClinicalAnalysis(data, sourceLabel = 'Azure AI-900') {
   state.activeDocContext = data;
 
-  document.getElementById('docResultTitle').innerText = `✨ ${data.title || 'Análise Clínica Acessível'}`;
+  document.getElementById('docResultTitle').innerHTML = `${getIcon('sparkles')} ${data.title || 'Análise Clínica Acessível'}`;
   document.getElementById('docSourceTag').innerText = sourceLabel;
   document.getElementById('docSimpleSummary').innerText = data.simpleSummary || '';
 
@@ -276,6 +278,8 @@ function renderClinicalAnalysis(data, sourceLabel = 'Azure AI-900') {
   document.getElementById('btnAskDocChat').disabled = false;
 
   document.getElementById('activeContextBadge').innerHTML = `<strong>${data.title}:</strong> ${data.simpleSummary}`;
+
+  if (typeof refreshChatQuickPrompts === 'function') refreshChatQuickPrompts();
 
   updateKpiStrip({
     docTitle: data.title || 'Documento Ativo',
@@ -291,7 +295,7 @@ function renderClinicalAnalysis(data, sourceLabel = 'Azure AI-900') {
     data.alerts.forEach((al) => {
       const item = document.createElement('div');
       item.className = 'alert-item';
-      item.innerHTML = `<span>⚠️</span><div>${al}</div>`;
+      item.innerHTML = `<span style="color:var(--warning);display:flex;margin-top:2px;">${getIcon('alertTriangle')}</span><div>${al}</div>`;
       alertsList.appendChild(item);
     });
   } else {
@@ -315,11 +319,11 @@ function renderClinicalAnalysis(data, sourceLabel = 'Azure AI-900') {
           <span class="med-name">${m.name}</span>
           <span class="med-period-badge">${m.period}</span>
         </div>
-        <div class="med-dose">💊 ${m.dose}</div>
+        <div class="med-dose">${getIcon('pill', 'ui-icon-sm')} ${m.dose}</div>
         <div class="med-purpose">${m.purpose}</div>
         <div class="med-schedule">
-          <span>⏰ ${m.schedule}</span>
-          <button class="a11y-btn" onclick="speakText('${speechPayload}')">🔊 Ouvir</button>
+          <span>${getIcon('clock', 'ui-icon-sm')} ${m.schedule}</span>
+          <button class="a11y-btn" onclick="speakText('${speechPayload}')">${getIcon('volume', 'ui-icon-sm')} Ouvir</button>
         </div>
       `;
       medsGrid.appendChild(card);
@@ -336,7 +340,10 @@ function renderClinicalAnalysis(data, sourceLabel = 'Azure AI-900') {
     data.biomarkers.forEach((b) => {
       const row = document.createElement('div');
       row.className = 'biomarker-row';
-      const statusLabel = b.status === 'normal' ? '✅ Dentro do Esperado' : '⚠️ Requer Atenção';
+      const statusLabel =
+        b.status === 'normal'
+          ? `${getIcon('checkCircle', 'ui-icon-sm')} Dentro do Esperado`
+          : `${getIcon('alertTriangle', 'ui-icon-sm')} Requer Atenção`;
       row.innerHTML = `
         <div style="flex: 1; min-width: 220px;">
           <strong style="font-size: 0.96rem; color: var(--primary);">${b.name}: ${b.value}</strong>
@@ -389,7 +396,7 @@ async function runClinicalPreset(presetKey) {
   document.getElementById('docServiceBadge').innerText = 'Caso Clínico Ativo';
   previewBox.classList.add('active');
 
-  showToast(`Caso clínico "${preset.title}" carregado!`, '🩺');
+  showToast(`Caso clínico "${preset.title}" carregado`, 'fileText');
   logTelemetry('INFO', `Caso clínico "${preset.title}" carregado para análise e síntese de voz.`);
   renderClinicalAnalysis(preset, 'Pipeline Clínico AI-900');
 }
@@ -414,6 +421,7 @@ function clearVisionMedia() {
   if (previewBox) previewBox.classList.remove('active');
 
   state.lastVisionSummary = '';
+  state.activeVisionContext = null;
   document.getElementById('visionConfidenceBadge').innerText = 'Aguardando foto';
   document.getElementById('visionAudioDescription').innerText =
     'Envie uma foto ou clique em uma das embalagens de exemplo ao lado. Eu vou descrever as cores, o nome do medicamento em destaque, a miligramagem e os avisos da caixa em voz alta para que você tenha total segurança.';
@@ -423,7 +431,7 @@ function clearVisionMedia() {
     'Aguardando leitura óptica da imagem...';
   document.getElementById('btnSpeakVision').disabled = true;
 
-  showToast('Imagem removida com sucesso.', '🗑️');
+  showToast('Imagem removida com sucesso.', 'trash');
 }
 
 async function processVisionImageFile(file, fallbackPreset = null) {
@@ -455,7 +463,7 @@ async function processVisionImageFile(file, fallbackPreset = null) {
     }
 
     updateKpiStrip({ latencyMs: ms });
-    showToast(`Imagem analisada em ${ms}ms pelo Azure Vision 4.0!`, '👁️');
+    showToast(`Imagem analisada em ${ms}ms pelo Azure Vision 4.0`, 'eye');
     logTelemetry(
       'SUCCESS',
       `POST /api/vision/image-analysis — 200 OK (${ms}ms)`,
@@ -496,6 +504,11 @@ function renderVisionAnalysisResult(data, presetInfo = null) {
       : `Texto identificado na imagem: ${data.extractedText || 'Imagem processada com sucesso.'}`);
 
   state.lastVisionSummary = finalDescription;
+  state.activeVisionContext = {
+    description: finalDescription,
+    extractedText: data.extractedText || presetInfo?.extractedText || '',
+    tags: (data.tags && data.tags.length > 0 ? data.tags : presetInfo?.tags || []).map((t) => t.name)
+  };
   descEl.innerText = finalDescription;
   textEl.innerText = data.extractedText || presetInfo?.extractedText || 'Sem texto adicional.';
   document.getElementById('btnSpeakVision').disabled = false;
@@ -508,7 +521,7 @@ function renderVisionAnalysisResult(data, presetInfo = null) {
   tags.forEach((t) => {
     const span = document.createElement('span');
     span.className = 'vision-tag';
-    span.innerHTML = `${t.name} <b>${Math.round((t.confidence || 0.9) * 100)}%</b>`;
+    span.innerHTML = `${getIcon('tag', 'ui-icon-sm')} ${t.name} <b>${Math.round((t.confidence || 0.9) * 100)}%</b>`;
     tagsEl.appendChild(span);
   });
 
@@ -546,7 +559,7 @@ async function openCameraModal(mode) {
     state.cameraStream = stream;
     video.srcObject = stream;
   } catch (err) {
-    showToast('Câmera indisponível: ' + err.message, '📷');
+    showToast('Câmera indisponível: ' + err.message, 'camera');
     closeCameraModal();
   }
 }

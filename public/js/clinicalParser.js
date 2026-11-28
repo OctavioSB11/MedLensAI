@@ -66,7 +66,7 @@ function parseClinicalTextLocally(text) {
         .trim();
       let doseInfo = 'Conforme prescrição na receita';
       let scheduleInfo = 'Seguir orientação médica';
-      let periodBadge = '💊 Uso Prescrito';
+      let periodBadge = 'Uso Prescrito';
 
       const nextLine = rawLines[i + 1] || '';
       let combinedContext = line;
@@ -79,25 +79,25 @@ function parseClinicalTextLocally(text) {
       }
 
       if (/8\s*(em|\/)\s*8|a\s*cada\s*8/i.test(combinedContext)) {
-        periodBadge = '🔄 8 em 8 horas';
+        periodBadge = '8 em 8 horas';
         scheduleInfo = 'Sugestão: 08:00 • 16:00 • 00:00';
       } else if (/12\s*(em|\/)\s*12|a\s*cada\s*12|2\s*x\s*ao\s*dia|duas\s*vezes/i.test(combinedContext)) {
-        periodBadge = '🌗 12 em 12 horas';
+        periodBadge = '12 em 12 horas';
         scheduleInfo = 'Sugestão: 08:00 e 20:00';
       } else if (/6\s*(em|\/)\s*6|a\s*cada\s*6|4\s*x\s*ao\s*dia/i.test(combinedContext)) {
-        periodBadge = '⏱️ 6 em 6 horas';
+        periodBadge = '6 em 6 horas';
         scheduleInfo = 'Sugestão: 06:00 • 12:00 • 18:00 • 00:00';
       } else if (/manh[aã]|jejum/i.test(combinedContext)) {
-        periodBadge = '☀️ Pela Manhã';
+        periodBadge = 'Pela Manhã';
         scheduleInfo = 'Sugestão: 08:00 da manhã';
       } else if (/noite|dormir|deitar/i.test(combinedContext)) {
-        periodBadge = '🌙 À Noite';
+        periodBadge = 'À Noite';
         scheduleInfo = 'Sugestão: 21:00 / Antes de dormir';
       } else if (/dor|febre|necess[aá]rio/i.test(combinedContext)) {
-        periodBadge = '🆘 Se necessário';
+        periodBadge = 'Se necessário';
         scheduleInfo = 'Somente em caso de dor ou febre';
       } else if (/1\s*x\s*ao\s*dia|uma\s*vez\s*ao\s*dia|uso\s*cont[ií]nuo/i.test(combinedContext)) {
-        periodBadge = '📅 1x ao Dia';
+        periodBadge = '1x ao Dia';
         scheduleInfo = '1 vez ao dia no mesmo horário';
       }
 
@@ -115,7 +115,7 @@ function parseClinicalTextLocally(text) {
     rawLines.slice(0, 6).forEach((l, idx) => {
       medications.push({
         name: `Item ${idx + 1}: ${l.slice(0, 60)}`,
-        period: '📋 Texto Lido da Receita',
+        period: 'Texto Lido da Receita',
         dose: l,
         purpose: 'Informação extraída diretamente da imagem enviada.',
         schedule: 'Conferir horário com o médico/farmacêutico'
@@ -139,9 +139,7 @@ function parseClinicalTextLocally(text) {
   }
 
   alerts.push('Confirme sempre a miligramagem e os intervalos de horário descritos na receita original.');
-  if (
-    /(antibi[oó]tico|amoxicilina|azitromicina|cefalexina)/i.test(clean)
-  ) {
+  if (/(antibi[oó]tico|amoxicilina|azitromicina|cefalexina)/i.test(clean)) {
     alerts.push(
       'Atenção: Antibióticos devem ser tomados até o último dia prescrito, respeitando rigorosamente os horários.'
     );
@@ -184,21 +182,21 @@ Dr. Henrique S. Almeida - Cardiologia`,
     medications: [
       {
         name: 'Losartana Potássica 50mg',
-        period: '☀️ Manhã (Diário)',
+        period: 'Manhã (Diário)',
         dose: '1 comprimido via oral',
         purpose: 'Controla a pressão arterial (hipertensão) e protege o coração.',
         schedule: 'Todos os dias às 08:00'
       },
       {
         name: 'Amoxicilina 500mg',
-        period: '🔄 8 em 8 horas (7 dias)',
+        period: '8 em 8 horas (7 dias)',
         dose: '1 cápsula via oral',
         purpose: 'Antibiótico para tratar infecção bacteriana.',
         schedule: '08:00 • 16:00 • 00:00'
       },
       {
         name: 'Dipirona 500mg',
-        period: '🆘 Se necessário',
+        period: 'Se necessário',
         dose: '1 comprimido se dor/febre',
         purpose: 'Alívio de dores no corpo ou febre acima de 37,8 graus.',
         schedule: 'Apenas se houver sintomas'
@@ -277,7 +275,7 @@ CONTRAINDICAÇÕES: Pacientes com histórico de úlcera péptica, gastrite ativa
     medications: [
       {
         name: 'Ibuprofeno 400mg',
-        period: '🍽️ Após refeições',
+        period: 'Após refeições',
         dose: '1 comprimido a cada 8h',
         purpose: 'Reduz inflamações, dores musculares, dor de cabeça e febre.',
         schedule: 'Máximo de 3 vezes ao dia'
@@ -302,7 +300,7 @@ CONTRAINDICAÇÕES: Pacientes com histórico de úlcera péptica, gastrite ativa
     medications: [
       {
         name: 'Hidratação & Controle de Pressão',
-        period: '📋 Rotina Diária',
+        period: 'Rotina Diária',
         dose: '2L de água + Aferição de PA',
         purpose: 'Garantir recuperação segura pós-atendimento hospitalar.',
         schedule: '08:00 (Manhã) e 20:00 (Noite)'

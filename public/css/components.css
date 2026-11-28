@@ -2,6 +2,55 @@
    COMPONENTES VISUAIS, CARDS, POSOLOGIA, PLAYER DE VOZ E TELEMETRIA
    ========================================================================== */
 
+/* Assets Vetoriais (SVG Icons) */
+.ui-icon {
+  width: 1.12em;
+  height: 1.12em;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -0.18em;
+}
+.ui-icon-sm {
+  width: 0.96em;
+  height: 0.96em;
+}
+.ui-icon-lg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.ui-icon-xl {
+  width: 2.35rem;
+  height: 2.35rem;
+  stroke-width: 1.75;
+  color: var(--primary);
+}
+.upload-icon-svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  stroke: var(--primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  margin: 0 auto 0.6rem;
+  display: block;
+}
+.preset-btn strong {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+.preset-btn strong .ui-icon {
+  color: var(--primary);
+}
+
 .badge-ai900 {
   font-size: 0.7rem;
   padding: 0.18rem 0.6rem;
@@ -548,10 +597,30 @@
 .chat-bubble-actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.6rem;
-  padding-top: 0.5rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--border);
+}
+
+.chat-provider-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
 }
 
 .quick-prompts {

@@ -16,6 +16,8 @@ window.MedLensState = {
   fontScale: localStorage.getItem('medlens_font_scale') || 'normal',
   dyslexic: localStorage.getItem('medlens_dyslexic') === 'true',
   activeDocContext: null,
+  activeVisionContext: null,
+  chatHistory: [],
   lastVisionSummary: '',
   lastOcrLatencyMs: null,
   cameraMode: 'doc',
@@ -37,16 +39,23 @@ function getCustomHeaders() {
   const headers = {};
   if (state.visionEndpoint) headers['x-vision-endpoint'] = state.visionEndpoint;
   if (state.visionKey) headers['x-vision-key'] = state.visionKey;
+
+  const geminiKey = state.geminiKey || document.getElementById('cfgGeminiKey')?.value.trim();
+  const geminiModel = document.getElementById('cfgGeminiModel')?.value.trim();
+  if (geminiKey) headers['x-gemini-key'] = geminiKey;
+  if (geminiModel) headers['x-gemini-model'] = geminiModel;
+
   return headers;
 }
 
-function showToast(message, icon = '✨') {
+function showToast(message, iconName = 'checkCircle') {
   const container = document.getElementById('toastContainer');
   if (!container) return;
 
+  const iconSvg = typeof getIcon === 'function' ? getIcon(iconName) : '';
   const toast = document.createElement('div');
   toast.className = 'toast';
-  toast.innerHTML = `<span style="font-size:1.1rem;">${icon}</span><span>${message}</span>`;
+  toast.innerHTML = `<span style="color:var(--primary);display:flex;">${iconSvg}</span><span>${message}</span>`;
   container.appendChild(toast);
 
   setTimeout(() => {

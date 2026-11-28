@@ -16,6 +16,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyAccessibilitySettings();
   checkGatewayHealth();
   setupDragAndDrop();
+  if (typeof refreshChatQuickPrompts === 'function') refreshChatQuickPrompts();
 });
 
 function switchTab(tabId, btnEl) {
@@ -66,6 +67,6 @@ function saveSettingsAndCheckHealth() {
   localStorage.setItem('medlens_vision_key', state.visionKey);
 
   checkGatewayHealth();
-  showToast('Configurações salvas e conexão testada!', '✅');
+  showToast('Configurações salvas e conexão testada!', 'checkCircle');
   logTelemetry('INFO', 'Configurações salvas localmente e verificação de saúde disparada.');
 }

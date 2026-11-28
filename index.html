@@ -39,16 +39,29 @@
       <button class="a11y-btn" onclick="setFontScale('normal')" id="btnFontNormal" title="Tamanho de fonte padrão">A</button>
       <button class="a11y-btn" onclick="setFontScale('large')" id="btnFontLarge" title="Texto grande">A+</button>
       <button class="a11y-btn" onclick="setFontScale('xlarge')" id="btnFontXLarge" title="Texto extra grande para baixa visão">A++</button>
-      <button class="a11y-btn" onclick="toggleDyslexicFont()" id="btnDyslexic" title="Fonte hiperlegível (Atkinson Hyperlegible)">Fonte Legível</button>
-      <button class="a11y-btn" onclick="cycleTheme()" id="btnTheme" title="Alternar entre Escuro, Claro e Alto Contraste AAA">🌓 Tema: Escuro</button>
-      <button class="a11y-btn active" onclick="toggleAutoSpeak()" id="btnAutoSpeak" title="Ler respostas automaticamente em voz alta">🔊 Auto-Voz: ON</button>
+      <button class="a11y-btn" onclick="toggleDyslexicFont()" id="btnDyslexic" title="Fonte hiperlegível (Atkinson Hyperlegible)">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        Fonte Legível
+      </button>
+      <button class="a11y-btn" onclick="cycleTheme()" id="btnTheme" title="Alternar entre Escuro, Claro e Alto Contraste AAA">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        Tema: Escuro
+      </button>
+      <button class="a11y-btn active" onclick="toggleAutoSpeak()" id="btnAutoSpeak" title="Ler respostas automaticamente em voz alta">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        Auto-Voz: ON
+      </button>
     </div>
   </div>
 
   <!-- HEADER PRINCIPAL -->
   <header class="main-header">
     <div class="brand-group">
-      <div class="brand-logo" aria-hidden="true">🩺</div>
+      <div class="brand-logo" aria-hidden="true">
+        <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" style="stroke: #ffffff;">
+          <path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>
+        </svg>
+      </div>
       <div class="brand-title">
         <h1>
           MedLens AI
@@ -60,16 +73,20 @@
 
     <nav class="nav-tabs" role="tablist" aria-label="Módulos do MedLens AI">
       <button class="nav-tab active" role="tab" aria-selected="true" onclick="switchTab('tab-docs', this)">
-        📄 1. Receitas, Exames & Bulas (OCR)
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        1. Receitas, Exames & Bulas (OCR)
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('tab-vision', this)">
-        👁️ 2. Identificador Visual (Visão 4.0)
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        2. Identificador Visual (Visão 4.0)
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('tab-voice', this)">
-        🎙️ 3. Consultório por Voz & Chat
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        3. Consultório por Voz & Chat
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" onclick="switchTab('tab-ai900', this)">
-        ⚙️ 4. Painel AI-900 & Chaves
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        4. Painel AI-900 & Chaves
       </button>
     </nav>
   </header>
@@ -79,28 +96,36 @@
     <!-- FAIXA DE INDICADORES CLÍNICOS E TELEMETRIA RÁPIDA -->
     <div class="kpi-strip" aria-label="Resumo do Contexto Clínico">
       <div class="kpi-card">
-        <div class="kpi-icon">📋</div>
+        <div class="kpi-icon">
+          <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
         <div class="kpi-content">
           <span>Documento Ativo</span>
           <strong id="kpiActiveDoc">Aguardando envio</strong>
         </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon">💊</div>
+        <div class="kpi-icon">
+          <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        </div>
         <div class="kpi-content">
           <span>Itens Extraídos</span>
           <strong id="kpiMedsCount">0 item(ns)</strong>
         </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon">⚠️</div>
+        <div class="kpi-icon">
+          <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
         <div class="kpi-content">
           <span>Alertas de Segurança</span>
           <strong id="kpiAlertsCount">0 orientação(ões)</strong>
         </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon">⚡</div>
+        <div class="kpi-icon">
+          <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
         <div class="kpi-content">
           <span>Latência Azure Cloud</span>
           <strong id="kpiLatency">-- ms</strong>
@@ -120,7 +145,10 @@
         </div>
       </div>
       <audio id="globalAudioPlayer" controls style="height: 36px; flex: 1; max-width: 420px;"></audio>
-      <button class="btn btn-secondary" onclick="stopGlobalAudio()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">⏹️ Parar</button>
+      <button class="btn btn-secondary" onclick="stopGlobalAudio()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        Parar
+      </button>
     </div>
 
     <!-- ========================================================================
@@ -132,7 +160,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">📄 Enviar Receita, Exame ou Bula</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Enviar Receita, Exame ou Bula
+              </h2>
               <p class="card-subtitle">Extraia texto, posologia e horários via Azure Vision OCR & Document Intelligence</p>
             </div>
           </div>
@@ -140,17 +171,19 @@
           <input type="file" id="docFileInput" accept=".pdf,image/*,.jfif" style="display: none;" onchange="handleDocFileSelected(event)" />
 
           <div class="upload-zone" id="docDropZone" onclick="document.getElementById('docFileInput').click()">
-            <span class="upload-icon">📋</span>
+            <svg class="upload-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <h4>Clique ou arraste PDF / Foto da Receita</h4>
             <p>Suporta JPG, PNG, JFIF, WEBP e PDF (Receitas, Exames e Bulas)</p>
           </div>
 
           <div class="btn-row">
             <button class="btn btn-primary" style="flex: 1;" onclick="document.getElementById('docFileInput').click()">
-              📁 Escolher Arquivo
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Escolher Arquivo
             </button>
             <button class="btn btn-secondary" onclick="openCameraModal('doc')">
-              📷 Usar Câmera
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Usar Câmera
             </button>
           </div>
 
@@ -162,7 +195,8 @@
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <span id="docServiceBadge" class="badge-ai900">Pronto</span>
                 <button class="a11y-btn btn-remove-media" onclick="clearDocumentMedia()" title="Remover foto/documento e limpar análise">
-                  🗑️ Remover Foto
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                  Remover Foto
                 </button>
               </div>
             </div>
@@ -170,24 +204,37 @@
 
           <!-- Exemplos Rápidos para Demonstração em Aula -->
           <div style="margin-top: 1.25rem;">
-            <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">
-              ⚡ Casos Clínicos para Demonstração Imediata (1-Clique):
+            <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.4rem;">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Casos Clínicos para Demonstração Imediata (1-Clique):
             </label>
             <div class="presets-grid">
               <button class="preset-btn" onclick="runClinicalPreset('receita')">
-                <strong>💊 Receita Médica</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+                  Receita Médica
+                </strong>
                 <span>Amoxicilina + Losartana + Dipirona (Horários e Doses)</span>
               </button>
               <button class="preset-btn" onclick="runClinicalPreset('exame')">
-                <strong>🩸 Exame de Sangue</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  Exame de Sangue
+                </strong>
                 <span>Hemograma + Glicose + Colesterol (Valores de Referência)</span>
               </button>
               <button class="preset-btn" onclick="runClinicalPreset('bula')">
-                <strong>📦 Bula de Remédio</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Bula de Remédio
+                </strong>
                 <span>Contraindicações, efeitos e cuidados para idosos</span>
               </button>
               <button class="preset-btn" onclick="runClinicalPreset('alta')">
-                <strong>🏥 Resumo de Alta</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg>
+                  Resumo de Alta
+                </strong>
                 <span>Plano de cuidados pós-consulta e sinais de alerta</span>
               </button>
             </div>
@@ -198,15 +245,20 @@
         <div class="card" id="docResultCard">
           <div class="card-header">
             <div>
-              <h2 class="card-title" id="docResultTitle">✨ Explicação Descomplicada & Posologia</h2>
+              <h2 class="card-title" id="docResultTitle">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                Explicação Descomplicada & Posologia
+              </h2>
               <p class="card-subtitle" id="docResultSubtitle">Envie uma foto de receita ou escolha um caso clínico ao lado para extrair os medicamentos e ouvir em voz alta.</p>
             </div>
             <div class="btn-row" style="margin-top: 0;">
               <button class="btn btn-primary" id="btnSpeakDocSummary" onclick="speakCurrentDocAnalysis()" disabled>
-                🔊 Ouvir Explicação em Voz Neural
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                Ouvir Explicação em Voz Neural
               </button>
               <button class="btn btn-secondary" onclick="askInChatAboutDoc()" id="btnAskDocChat" disabled>
-                💬 Tirar Dúvida por Voz/Chat
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Tirar Dúvida por Voz/Chat
               </button>
             </div>
           </div>
@@ -214,34 +266,40 @@
           <!-- Resumo em Linguagem Simples -->
           <div class="summary-banner" id="docSummaryBanner">
             <div class="summary-banner-header">
-              <h3>🗣️ Resumo Falado da Receita / Documento</h3>
+              <h3 style="display: flex; align-items: center; gap: 0.45rem;">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                Resumo Falado da Receita / Documento
+              </h3>
               <span class="badge-ai900" id="docSourceTag">Aguardando Documento</span>
             </div>
             <p class="summary-text" id="docSimpleSummary">
-              Olá! Eu sou o <strong>MedLens AI</strong>. Envie a foto de qualquer receita médica, exame ou bula ao lado (inclusive arquivos <code>.jfif</code>, <code>.jpg</code> ou <code>.png</code>) para que eu extraia o texto via Azure Vision OCR, monte os cartões de medicamentos e leia todas as orientações com voz neural!
+              Olá! Eu sou o <strong>MedLens AI</strong>. Envie a foto de qualquer receita médica, exame ou bula ao lado (inclusive arquivos <code>.jfif</code>, <code>.jpg</code> ou <code>.png</code>) para que eu extraia o texto via Azure Vision OCR, monte os cartões de medicamentos e leia todas as orientações com voz neural.
             </p>
           </div>
 
           <!-- Alertas de Segurança -->
           <div id="docAlertsSection" style="display: none;">
-            <h3 style="font-size: 0.96rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
-              ⚠️ Alertas Importantes de Segurança e Uso
+            <h3 style="font-size: 0.96rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.45rem;">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--warning);"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Alertas Importantes de Segurança e Uso
             </h3>
             <div class="alerts-list" id="docAlertsList"></div>
           </div>
 
           <!-- Quadro de Posologia e Horários -->
           <div id="docMedsSection" style="display: none;">
-            <h3 style="font-size: 0.96rem; margin-bottom: 0.4rem;">
-              ⏰ Medicamentos e Orientações Identificados na Receita
+            <h3 style="font-size: 0.96rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.45rem;">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Medicamentos e Orientações Identificados na Receita
             </h3>
             <div class="med-cards-grid" id="docMedsGrid"></div>
           </div>
 
           <!-- Explicador de Biomarcadores (Exames) -->
           <div id="docExamsSection" style="display: none;">
-            <h3 style="font-size: 0.96rem; margin-bottom: 0.6rem;">
-              🔬 Indicadores do Exame Explicados
+            <h3 style="font-size: 0.96rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.45rem;">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary);"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Indicadores do Exame Explicados
             </h3>
             <div class="biomarker-list" id="docExamsList"></div>
           </div>
@@ -249,10 +307,14 @@
           <!-- Texto Extraído pelo OCR -->
           <div style="margin-top: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">
-                🔍 Texto Extraído pelo OCR (POST /api/vision/document-intelligence):
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem;">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Texto Extraído pelo OCR (POST /api/vision/document-intelligence):
               </span>
-              <button class="a11y-btn" onclick="speakText(document.getElementById('docRawOcrText').innerText)">🔊 Ler Texto Bruto</button>
+              <button class="a11y-btn" onclick="speakText(document.getElementById('docRawOcrText').innerText)">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                Ler Texto Bruto
+              </button>
             </div>
             <div class="raw-ocr-box" id="docRawOcrText">Nenhum texto extraído ainda.</div>
           </div>
@@ -268,7 +330,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">👁️ Lente de Acessibilidade Visual (Vision 4.0)</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Lente de Acessibilidade Visual (Vision 4.0)
+              </h2>
               <p class="card-subtitle">Ideal para pessoas com baixa visão ou idosos: fotografe uma caixa de remédio, frasco ou visor digital para audiodescrição.</p>
             </div>
           </div>
@@ -276,17 +341,19 @@
           <input type="file" id="visionFileInput" accept="image/*,.jfif" style="display: none;" onchange="handleVisionFileSelected(event)" />
 
           <div class="upload-zone" onclick="document.getElementById('visionFileInput').click()">
-            <span class="upload-icon">📸</span>
+            <svg class="upload-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
             <h4>Enviar Foto de Embalagem, Caixa de Remédio ou Objeto</h4>
             <p>Usa <code>POST /api/vision/image-analysis</code> (Caption, Read, Tags & Objects)</p>
           </div>
 
           <div class="btn-row">
             <button class="btn btn-primary" style="flex: 1;" onclick="document.getElementById('visionFileInput').click()">
-              🖼️ Escolher Imagem
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Escolher Imagem
             </button>
             <button class="btn btn-secondary" onclick="openCameraModal('vision')">
-              📷 Fotografar Agora
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Fotografar Agora
             </button>
           </div>
 
@@ -297,31 +364,45 @@
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <span class="badge-ai900">Azure Vision 4.0</span>
                 <button class="a11y-btn btn-remove-media" onclick="clearVisionMedia()" title="Remover imagem e limpar análise">
-                  🗑️ Remover Foto
+                  <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                  Remover Foto
                 </button>
               </div>
             </div>
           </div>
 
           <div style="margin-top: 1.25rem;">
-            <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">
-              ⚡ Testar Identificador Visual com Embalagens Geradas (Envia Imagem Real para a API):
+            <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.4rem;">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Testar Identificador Visual com Embalagens Geradas (Envia Imagem Real para a API):
             </label>
             <div class="presets-grid">
               <button class="preset-btn" onclick="runVisionBoxSample('losartana')">
-                <strong>📦 Caixa: Losartana 50mg</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                  Caixa: Losartana 50mg
+                </strong>
                 <span>Gera imagem da caixa e analisa rótulo, dosagem e tarja</span>
               </button>
               <button class="preset-btn" onclick="runVisionBoxSample('amoxicilina')">
-                <strong>📦 Caixa: Amoxicilina 500mg</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                  Caixa: Amoxicilina 500mg
+                </strong>
                 <span>Antibiótico com aviso de prescrição e validade</span>
               </button>
               <button class="preset-btn" onclick="runVisionBoxSample('insulina')">
-                <strong>💉 Frasco: Insulina NPH</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>
+                  Frasco: Insulina NPH
+                </strong>
                 <span>Identificação visual de cuidado térmico e via subcutânea</span>
               </button>
               <button class="preset-btn" onclick="runVisionBoxSample('termometro')">
-                <strong>🌡️ Visor: Medidor de Pressão</strong>
+                <strong>
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  Visor: Medidor de Pressão
+                </strong>
                 <span>Leitura de visor digital 135/85 mmHg para baixa visão</span>
               </button>
             </div>
@@ -331,17 +412,24 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🔊 Audiodescrição & Detecção por Visão Computacional</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                Audiodescrição & Detecção por Visão Computacional
+              </h2>
               <p class="card-subtitle">Resultado combinando Azure AI Vision Image Analysis + Assistente de Acessibilidade</p>
             </div>
             <button class="btn btn-primary" id="btnSpeakVision" onclick="speakVisionResult()" disabled>
-              🔊 Ouvir Audiodescrição
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Ouvir Audiodescrição
             </button>
           </div>
 
           <div class="summary-banner">
             <div class="summary-banner-header">
-              <h3>👁️‍🗨️ O que está na sua frente (Audiodescrição)</h3>
+              <h3 style="display: flex; align-items: center; gap: 0.45rem;">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                O que está na sua frente (Audiodescrição)
+              </h3>
               <span class="badge-ai900" id="visionConfidenceBadge">Aguardando foto</span>
             </div>
             <p class="summary-text" id="visionAudioDescription">
@@ -350,14 +438,20 @@
           </div>
 
           <div style="margin-bottom: 1.15rem;">
-            <h3 style="font-size: 0.94rem; margin-bottom: 0.4rem;">🏷️ Tags e Objetos Detectados (Confiança da IA):</h3>
+            <h3 style="font-size: 0.94rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+              Tags e Objetos Detectados (Confiança da IA):
+            </h3>
             <div class="vision-tags" id="visionTagsContainer">
               <span class="vision-tag">Nenhuma imagem analisada ainda</span>
             </div>
           </div>
 
           <div>
-            <h3 style="font-size: 0.94rem; margin-bottom: 0.4rem;">📝 Textos Lidos na Embalagem / Visor (Azure Read API):</h3>
+            <h3 style="font-size: 0.94rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Textos Lidos na Embalagem / Visor (Azure Read API):
+            </h3>
             <div class="raw-ocr-box" id="visionExtractedText">Aguardando leitura óptica da imagem...</div>
           </div>
         </div>
@@ -373,14 +467,17 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🎙️ Fale com o MedLens AI</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                Fale com o MedLens AI
+              </h2>
               <p class="card-subtitle">Grave sua dúvida no microfone ou envie um áudio para transcrição instantânea no Azure Speech</p>
             </div>
           </div>
 
           <div class="voice-recorder-box">
             <button class="mic-circle-btn" id="btnMicRecord" onclick="toggleMicrophoneRecording()" title="Clique para iniciar ou parar gravação de voz">
-              🎙️
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             </button>
             <div class="mic-timer" id="micTimerDisplay">00:00</div>
             <p style="font-size: 0.85rem; color: var(--text-secondary);" id="micStatusText">
@@ -389,14 +486,16 @@
 
             <input type="file" id="audioUploadInput" accept="audio/*" style="display: none;" onchange="handleAudioFileUpload(event)" />
             <button class="btn btn-secondary" style="width: 100%; margin-top: 0.4rem;" onclick="document.getElementById('audioUploadInput').click()">
-              📂 Ou Enviar Arquivo de Áudio (.wav, .mp3, .ogg)
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Ou Enviar Arquivo de Áudio (.wav, .mp3, .ogg)
             </button>
           </div>
 
           <!-- Contexto Clínico Ativo -->
           <div style="margin-top: 1.2rem; padding: 0.95rem; border-radius: 0.85rem; background: var(--bg-elevated); border: 1px solid var(--border);">
-            <strong style="font-size: 0.84rem; display: block; margin-bottom: 0.3rem; color: var(--primary);">
-              📌 Documento / Contexto Ativo na Consulta:
+            <strong style="font-size: 0.84rem; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem; color: var(--primary);">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Documento / Contexto Ativo na Consulta:
             </strong>
             <p style="font-size: 0.82rem; color: var(--text-secondary);" id="activeContextBadge">
               Nenhum documento carregado ainda (você pode perguntar sobre qualquer medicamento, sintoma ou exame, ou carregar uma receita na Aba 1).
@@ -405,7 +504,7 @@
 
           <!-- Configurações Rápidas de Voz -->
           <div style="margin-top: 1rem;" class="form-group">
-            <label for="voiceSelectQuick">🗣️ Voz Neural do Azure (Text-to-Speech):</label>
+            <label for="voiceSelectQuick">Voz Neural do Azure (Text-to-Speech):</label>
             <select id="voiceSelectQuick" class="form-control" onchange="syncVoiceSettings(this.value)">
               <option value="pt-BR-FranciscaNeural">Francisca Neural (Acolhedora / Natural)</option>
               <option value="pt-BR-AntonioNeural">Antonio Neural (Voz Masculina Clara)</option>
@@ -416,7 +515,7 @@
           </div>
 
           <div style="margin-top: 0.75rem;" class="form-group">
-            <label for="voiceRateQuick">🐢 Velocidade da Fala (Acessibilidade Auditiva):</label>
+            <label for="voiceRateQuick">Velocidade da Fala (Acessibilidade Auditiva):</label>
             <select id="voiceRateQuick" class="form-control">
               <option value="-20%">0.8x — Pausado (Ideal para Idosos)</option>
               <option value="0%" selected>1.0x — Velocidade Natural</option>
@@ -429,10 +528,16 @@
         <div class="card chat-box">
           <div class="card-header" style="margin-bottom: 0.65rem; padding-bottom: 0.65rem;">
             <div>
-              <h2 class="card-title">💬 Assistente Virtual de Saúde & Orientação</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Assistente Virtual de Saúde & Orientação
+              </h2>
               <p class="card-subtitle">Respostas educativas em texto e voz neural sintetizada pelo Azure Speech</p>
             </div>
-            <button class="a11y-btn" onclick="clearChatHistory()">🗑️ Limpar Conversa</button>
+            <button class="a11y-btn" onclick="clearChatHistory()">
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpar Conversa
+            </button>
           </div>
 
           <div class="chat-messages" id="chatMessagesArea" aria-live="polite">
@@ -443,18 +548,19 @@
                 Você pode <strong>gravar sua voz no microfone ao lado</strong>, enviar um arquivo de áudio, ou digitar sua dúvida abaixo. Se você já analisou uma receita ou exame na Aba 1, eu já conheço os detalhes dele e posso responder perguntas específicas!
                 <div class="chat-bubble-actions">
                   <button class="a11y-btn" onclick="speakText('Olá! Eu sou a Doutora Clara do MedLens AI, sua assistente de saúde acessível. Você pode gravar sua voz no microfone ao lado ou digitar sua dúvida sobre receitas, remédios e exames.')">
-                    🔊 Ouvir Boas-Vindas
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    Ouvir Boas-Vindas
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="quick-prompts">
-            <button class="chip-btn" onclick="sendQuickChat('Quais cuidados devo ter ao tomar Losartana e Amoxicilina no mesmo dia?')">💊 Losartana + Amoxicilina</button>
-            <button class="chip-btn" onclick="sendQuickChat('Explique de forma bem simples o que significa glicose em 118 mg/dL no exame de sangue.')">🩸 O que é Glicose 118?</button>
-            <button class="chip-btn" onclick="sendQuickChat('Esqueci de tomar meu remédio de pressão no horário da manhã. O que devo fazer?')">⏰ Esqueci a dose</button>
-            <button class="chip-btn" onclick="sendQuickChat('Como organizar os remédios de um idoso para evitar confusão entre manhã e noite?')">👵 Dicas para Idosos</button>
+          <div class="quick-prompts" id="quickPromptsContainer">
+            <button class="chip-btn" onclick="sendQuickChat('Quais cuidados devo ter ao tomar Losartana e Amoxicilina no mesmo dia?')">Losartana + Amoxicilina</button>
+            <button class="chip-btn" onclick="sendQuickChat('Explique de forma bem simples o que significa glicose em 118 mg/dL no exame de sangue.')">O que é Glicose 118?</button>
+            <button class="chip-btn" onclick="sendQuickChat('Esqueci de tomar meu remédio de pressão no horário da manhã. O que devo fazer?')">Esqueci a dose</button>
+            <button class="chip-btn" onclick="sendQuickChat('Como organizar os remédios de um idoso para evitar confusão entre manhã e noite?')">Dicas para Idosos</button>
           </div>
 
           <div class="chat-input-row">
@@ -466,7 +572,8 @@
               onkeydown="if(event.key === 'Enter') handleSendChatMessage()"
             />
             <button class="btn btn-primary" id="btnSendChat" onclick="handleSendChatMessage()">
-              Enviar ➤
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Enviar
             </button>
           </div>
         </div>
@@ -482,14 +589,17 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">🔑 Configuração de Chaves (AI-900 & LLM)</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                Configuração de Chaves (AI-900 & LLM)
+              </h2>
               <p class="card-subtitle">As chaves do Azure são lidas do arquivo <code>.env</code> do backend, mas você também pode configurar ou sobrepor aqui para testes.</p>
             </div>
           </div>
 
           <div class="form-grid">
             <div class="form-group" style="grid-column: 1 / -1;">
-              <label for="cfgGeminiKey">✨ Google AI Studio API Key (Gemini — Opcional para enriquecimento LLM):</label>
+              <label for="cfgGeminiKey">Google AI Studio API Key (Gemini — Opcional para enriquecimento LLM):</label>
               <input type="password" id="cfgGeminiKey" class="form-control" placeholder="Cole sua chave AIzaSy... (Possui extrator clínico inteligente nativo)" />
             </div>
 
@@ -508,7 +618,7 @@
             </div>
 
             <div class="form-group" style="grid-column: 1 / -1; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
-              <label>👁️ Sobreposição Opcional Azure Vision (Caso queira testar outro recurso sem editar o <code>.env</code>):</label>
+              <label>Sobreposição Opcional Azure Vision (Caso queira testar outro recurso sem editar o <code>.env</code>):</label>
             </div>
 
             <div class="form-group">
@@ -524,16 +634,21 @@
 
           <div class="btn-row" style="margin-top: 1.1rem;">
             <button class="btn btn-primary" onclick="saveSettingsAndCheckHealth()">
-              💾 Salvar & Testar Conexão com Gateway
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Salvar & Testar Conexão com Gateway
             </button>
           </div>
 
           <!-- Estúdio Direto de Teste Text-to-Speech -->
           <div style="margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border);">
-            <h3 style="font-size: 0.98rem; margin-bottom: 0.5rem;">🔊 Estúdio de Teste Direto — Azure Neural TTS</h3>
+            <h3 style="font-size: 0.98rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.45rem;">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Estúdio de Teste Direto — Azure Neural TTS
+            </h3>
             <textarea id="ttsStudioText" class="form-control" rows="3" style="width: 100%; margin-bottom: 0.6rem;">Olá professor e colegas da trilha Microsoft AI-900! Este áudio está sendo sintetizado em tempo real pelo serviço Azure AI Speech através do nosso Gateway Node.js.</textarea>
             <button class="btn btn-accent" onclick="speakText(document.getElementById('ttsStudioText').value)">
-              ▶️ Sintetizar Voz no Azure Speech (POST /api/speech/text-to-speech)
+              <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Sintetizar Voz no Azure Speech (POST /api/speech/text-to-speech)
             </button>
           </div>
         </div>
@@ -542,7 +657,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">📡 Inspector de Requisições Azure AI-900</h2>
+              <h2 class="card-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Inspector de Requisições Azure AI-900
+              </h2>
               <p class="card-subtitle">Monitoramento didático em tempo real de todas as chamadas HTTP ao backend</p>
             </div>
             <button class="a11y-btn" onclick="clearTelemetryLogs()">Limpar Logs</button>
@@ -565,6 +683,10 @@
               <strong style="color: var(--accent);">POST /api/speech/text-to-speech</strong>
               <p style="color: var(--text-muted);">Azure Neural TTS via SSML (Vozes neurais com controle de prosódia)</p>
             </div>
+            <div style="padding: 0.7rem; border-radius: 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.8rem; grid-column: 1 / -1;">
+              <strong style="color: var(--primary);">POST /api/chat</strong>
+              <p style="color: var(--text-muted);">Consultório Clínico Inteligente (Azure OpenAI / Gemini / Base Farmacológica + Enciclopédia Médica)</p>
+            </div>
           </div>
 
           <div class="telemetry-log" id="telemetryLogBox">
@@ -580,13 +702,22 @@
   <div id="cameraModal" class="modal-backdrop">
     <div class="card" style="max-width: 560px; width: 100%;">
       <div class="card-header">
-        <h3 class="card-title">📷 Capturar Foto pela Câmera</h3>
-        <button class="a11y-btn" onclick="closeCameraModal()">✖ Fechar</button>
+        <h3 class="card-title">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Capturar Foto pela Câmera
+        </h3>
+        <button class="a11y-btn" onclick="closeCameraModal()">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Fechar
+        </button>
       </div>
       <video id="cameraVideo" autoplay playsinline style="width: 100%; border-radius: 0.75rem; background: #000; max-height: 360px;"></video>
       <div class="btn-row" style="justify-content: flex-end;">
         <button class="btn btn-secondary" onclick="closeCameraModal()">Cancelar</button>
-        <button class="btn btn-primary" onclick="capturePhotoFromCamera()">📸 Capturar e Analisar</button>
+        <button class="btn btn-primary" onclick="capturePhotoFromCamera()">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Capturar e Analisar
+        </button>
       </div>
     </div>
   </div>
@@ -595,6 +726,7 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- MÓDULOS JAVASCRIPT SEPARADOS POR RESPONSABILIDADE -->
+  <script src="public/js/icons.js"></script>
   <script src="public/js/state.js"></script>
   <script src="public/js/api.js"></script>
   <script src="public/js/accessibility.js"></script>

@@ -52,12 +52,13 @@ async function checkGatewayHealth() {
         ? 'Vision 4.0 & OCR Ativo'
         : 'Vision (Configurar .env)';
 
+      const chatProvider = data.services?.chat?.provider || 'Motor Clínico Híbrido';
       updateKpiStrip({ latencyMs: ms });
 
       logTelemetry(
         'SUCCESS',
         `GET /api/health — 200 OK (${ms}ms)`,
-        `Speech: ${speechOk ? 'Configurado' : 'Pendente'} | Vision: ${visionOk ? 'Configurado' : 'Pendente'}`
+        `Speech: ${speechOk ? 'Configurado' : 'Pendente'} | Vision: ${visionOk ? 'Configurado' : 'Pendente'} | Chat: ${chatProvider}`
       );
     }
   } catch (err) {
